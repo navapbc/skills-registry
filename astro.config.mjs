@@ -9,7 +9,7 @@ function localSkillsApi() {
     apply: 'serve',
     configureServer(server) {
       const registry = JSON.parse(readFileSync(
-        new URL('./local_skills_datasource/skills_all.json', import.meta.url),
+        new URL('./local_skills_datasource/skills_all.json', import.meta.url), // I hand rolled this datasource from the json payload I saw coming into skills page on nava hub.
         'utf8',
       ));
 
