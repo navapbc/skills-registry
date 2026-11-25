@@ -119,6 +119,12 @@ if (!slug) {
     if (searchQuery) track('search_query', { query: searchQuery, result_count: lastResultCount });
   }, 500);
 
+  function getSkillsForSourceFilter(): Skill[] {
+    if (activeFilter === 'org-wide') return orgWide;
+    if (activeFilter === 'community') return community;
+    return [...orgWide, ...community];
+  }
+
   function applyFilter() {
     const listView = document.getElementById('skills-list-view')!;
     const searchResultsView = document.getElementById('skills-search-results')!;
@@ -129,16 +135,14 @@ if (!slug) {
       listView.classList.add('hidden');
       searchResultsView.classList.remove('hidden');
 
-      const q = searchQuery.toLowerCase();
-      const pool = activeFilter === 'org-wide' ? orgWide
-        : activeFilter === 'community' ? community
-        : [...orgWide, ...community];
-      const matches = pool.filter(s =>
-        (activeCategory === 'all' || s.category === activeCategory) &&
-        (!q || s.name?.toLowerCase().includes(q) ||
-          s.description?.toLowerCase().includes(q) ||
-          s.plugin?.toLowerCase().includes(q) ||
-          (s.tags ?? []).some((t: string) => t.toLowerCase().includes(q)))
+      const normalizedQuery = searchQuery.toLowerCase();
+      const skillsForSource = getSkillsForSourceFilter();
+      const matches = skillsForSource.filter(skill =>
+        (activeCategory === 'all' || skill.category === activeCategory) &&
+        (!normalizedQuery || skill.name?.toLowerCase().includes(normalizedQuery) ||
+          skill.description?.toLowerCase().includes(normalizedQuery) ||
+          skill.plugin?.toLowerCase().includes(normalizedQuery) ||
+          (skill.tags ?? []).some((tag: string) => tag.toLowerCase().includes(normalizedQuery)))
       );
 
       const summary = document.getElementById('skills-search-summary')!;
