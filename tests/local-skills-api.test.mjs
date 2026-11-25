@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { resolveLocalApiRequest, rewriteLocalSkillsDetailUrl } from '../src/lib/local-skills-api.mjs';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { persistLocalRegistry, resolveLocalApiRequest, rewriteLocalSkillsDetailUrl } from '../src/lib/local-skills-api.mjs';
 
 const skills = [
   { slug: 'public-skill', type: 'skill', plugin: 'alpha', status: 'approved', visibility: 'public' },
@@ -63,6 +66,60 @@ describe('local skills API', () => {
     expect(resolveLocalApiRequest('/api/hub-log', skills, 'POST')).toEqual({ status: 204, body: null });
     expect(resolveLocalApiRequest('/api/users/me/favorites', skills, 'PUT')).toEqual({ status: 204, body: null });
     expect(resolveLocalApiRequest('/api/users/me/installed', skills, 'PUT')).toEqual({ status: 204, body: null });
+  });
+
+  it('updates skill content and metadata without changing its identity or provenance', () => {
+    const original = { ...skills[0], name: 'Original skill', source: 'github', created_by: 'system', created_at: '2026-01-01' };
+    const result = resolveLocalApiRequest('/api/skills/public-skill', [original], 'PUT', {
+      slug: 'renamed-slug',
+      source: 'user-submitted',
+      created_by: 'attacker',
+      created_at: 'changed',
+      name: 'Updated skill',
+      content: '# Updated Markdown',
+      categories: ['engineering'],
+    });
+
+    expect(result.status).toBe(200);
+    expect(result.body).toMatchObject({
+      slug: 'public-skill',
+      source: 'github',
+      created_by: 'system',
+      created_at: '2026-01-01',
+      name: 'Updated skill',
+      content: '# Updated Markdown',
+      categories: ['engineering'],
+    });
+    expect(result.updatedSkills[0].name).toBe('Updated skill');
+    expect(original.name).toBe('Original skill');
+  });
+
+  it('creates and deletes skills through the local API contract', () => {
+    const newSkill = {
+      slug: 'new-skill', name: 'New Skill', description: 'A new skill', plugin: 'alpha',
+      repo: 'org/alpha', path: 'SKILL.md', author: 'local', compatibility: ['claude-code'], type: 'skill',
+    };
+    const created = resolveLocalApiRequest('/api/skills', skills, 'POST', newSkill);
+    expect(created.status).toBe(201);
+    expect(created.updatedSkills).toHaveLength(skills.length + 1);
+
+    const deleted = resolveLocalApiRequest('/api/skills/new-skill', created.updatedSkills, 'DELETE');
+    expect(deleted).toMatchObject({ status: 200, body: { deleted: 'new-skill' } });
+    expect(deleted.updatedSkills).toHaveLength(skills.length);
+  });
+
+  it('atomically persists the registry JSON to the selected file', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'local-skills-registry-'));
+    const filePath = join(dir, 'skills.json');
+    const registry = { skills: [{ slug: 'persisted', content: '# Saved' }] };
+
+    try {
+      await writeFile(filePath, '{}', 'utf8');
+      await persistLocalRegistry(filePath, registry);
+      expect(JSON.parse(await readFile(filePath, 'utf8'))).toEqual(registry);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   it('serves the admin dashboard and tabs from local data', () => {

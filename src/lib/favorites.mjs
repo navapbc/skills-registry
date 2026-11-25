@@ -166,3 +166,6 @@ export function initFavoriteButtons(root = document) {
     });
   });
 }
+
+console.log("favorites are: ");
+console.log(getFavorites()); 

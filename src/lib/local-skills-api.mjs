@@ -1,3 +1,5 @@
+import { rename, writeFile } from 'node:fs/promises';
+
 function isReadableSkill(skill) {
   return skill.status === 'approved' &&
     (skill.visibility === 'public' || skill.visibility === 'internal');
@@ -37,8 +39,70 @@ const LOCAL_ADMIN = {
   role: 'admin',
 };
 
-export function resolveLocalApiRequest(requestUrl, skills, method = 'GET') {
+const VALID_VISIBILITY = new Set(['public', 'private', 'hidden']);
+
+export function resolveLocalApiRequest(requestUrl, registryOrSkills, method = 'GET', body = null) {
   const url = new URL(requestUrl, 'http://localhost');
+  const skills = Array.isArray(registryOrSkills) ? registryOrSkills : (registryOrSkills.skills ?? []);
+
+  if (method === 'POST' && url.pathname === '/api/skills') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return { status: 400, body: { error: 'Invalid JSON' } };
+    }
+    const required = ['slug', 'name', 'description', 'plugin', 'repo', 'path', 'author', 'compatibility', 'type'];
+    const missing = required.filter((field) => body[field] === undefined || body[field] === '');
+    if (missing.length) return { status: 400, body: { error: `Missing fields: ${missing.join(', ')}` } };
+    if (skills.some((skill) => skill.slug === body.slug)) {
+      return { status: 409, body: { error: `Slug "${body.slug}" already exists` } };
+    }
+
+    const now = new Date().toISOString();
+    const skill = {
+      ...body,
+      status: 'approved',
+      visibility: body.visibility ?? 'public',
+      source: 'user-submitted',
+      created_by: LOCAL_ADMIN.user_id,
+      created_at: now,
+      updated_at: now,
+      version: body.version ?? '1.0.0',
+      sensitive_data: body.sensitive_data ?? false,
+      content: body.content ?? '',
+      tags: body.tags ?? [],
+      last_updated: now,
+    };
+    return { status: 201, body: skill, updatedSkills: [...skills, skill] };
+  }
+
+  if (method === 'POST' && url.pathname === '/api/admin/enterprise-skills') {
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return { status: 400, body: { error: 'Invalid JSON' } };
+    }
+    if (!body.slug || !body.name || !body.description) {
+      return { status: 400, body: { error: 'slug, name, and description are required' } };
+    }
+    if (skills.some((skill) => skill.slug === body.slug)) {
+      return { status: 409, body: { error: `Slug "${body.slug}" already exists` } };
+    }
+
+    const now = new Date().toISOString();
+    const skill = {
+      slug: body.slug,
+      name: body.name,
+      description: body.description,
+      tags: body.tags ?? [],
+      docs_url: body.docs_url ?? '',
+      source: 'anthropic-enterprise',
+      type: 'skill',
+      status: 'approved',
+      visibility: VALID_VISIBILITY.has(body.visibility) ? body.visibility : 'public',
+      created_by: LOCAL_ADMIN.user_id,
+      created_at: now,
+      updated_at: now,
+      last_updated: now,
+    };
+    return { status: 201, body: skill, updatedSkills: [...skills, skill] };
+  }
 
   if (method === 'POST' && url.pathname === '/api/hub-log') {
     return { status: 204, body: null };
@@ -81,6 +145,104 @@ export function resolveLocalApiRequest(requestUrl, skills, method = 'GET') {
     return { status: 200, body: { topSkills: [], topSearches: [], filterUsage: [], window_days: 28 } };
   }
 
+  const enterpriseMatch = url.pathname.match(/^\/api\/admin\/enterprise-skills\/([^/]+)$/);
+  if (enterpriseMatch && ['PUT', 'DELETE'].includes(method)) {
+    const slug = decodeURIComponent(enterpriseMatch[1]);
+    const index = skills.findIndex((skill) => skill.slug === slug);
+    if (index < 0) return { status: 404, body: { error: 'Not found' } };
+    const existing = skills[index];
+
+    if (method === 'DELETE') {
+      return {
+        status: 200,
+        body: { deleted: slug },
+        updatedSkills: skills.filter((skill) => skill.slug !== slug),
+      };
+    }
+    if (existing.source === 'anthropic-builtin') {
+      return { status: 403, body: { error: 'Anthropic built-in skills cannot be edited' } };
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return { status: 400, body: { error: 'Invalid JSON' } };
+    }
+
+    const updated = {
+      ...existing,
+      name: body.name ?? existing.name,
+      description: body.description ?? existing.description,
+      tags: body.tags ?? existing.tags ?? [],
+      docs_url: body.docs_url ?? existing.docs_url ?? '',
+      ...(body.visibility != null && VALID_VISIBILITY.has(body.visibility) && { visibility: body.visibility }),
+      updated_at: new Date().toISOString(),
+      updated_by: LOCAL_ADMIN.user_id,
+    };
+    const updatedSkills = [...skills];
+    updatedSkills[index] = updated;
+    return { status: 200, body: updated, updatedSkills };
+  }
+
+  const actionMatch = url.pathname.match(/^\/api\/skills\/([^/]+)\/(approve|reject)$/);
+  if (method === 'POST' && actionMatch) {
+    const slug = decodeURIComponent(actionMatch[1]);
+    const index = skills.findIndex((skill) => skill.slug === slug);
+    if (index < 0) return { status: 404, body: { error: 'Not found' } };
+    const existing = skills[index];
+    const now = new Date().toISOString();
+    const updated = actionMatch[2] === 'approve'
+      ? {
+          ...existing,
+          status: 'approved',
+          visibility: body?.visibility ?? existing.visibility ?? 'public',
+          updated_at: now,
+          approved_by: LOCAL_ADMIN.user_id,
+        }
+      : {
+          ...existing,
+          status: 'rejected',
+          rejection_reason: body?.reason ?? '',
+          updated_at: now,
+          rejected_by: LOCAL_ADMIN.user_id,
+        };
+    const updatedSkills = [...skills];
+    updatedSkills[index] = updated;
+    return { status: 200, body: updated, updatedSkills };
+  }
+
+  const skillMatch = url.pathname.match(/^\/api\/skills\/([^/]+)$/);
+  if (skillMatch && ['PUT', 'DELETE'].includes(method)) {
+    const slug = decodeURIComponent(skillMatch[1]);
+    const index = skills.findIndex((skill) => skill.slug === slug);
+    if (index < 0) return { status: 404, body: { error: 'Not found' } };
+
+    if (method === 'DELETE') {
+      return {
+        status: 200,
+        body: { deleted: slug },
+        updatedSkills: skills.filter((skill) => skill.slug !== slug),
+      };
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return { status: 400, body: { error: 'Invalid JSON' } };
+    }
+
+    const existing = skills[index];
+    const updated = {
+      ...existing,
+      ...body,
+      slug,
+      source: existing.source,
+      created_by: existing.created_by,
+      created_at: existing.created_at,
+      updated_at: new Date().toISOString(),
+      updated_by: LOCAL_ADMIN.user_id,
+      status: body.status ?? existing.status,
+      tags: body.tags ?? existing.tags ?? [],
+    };
+    const updatedSkills = [...skills];
+    updatedSkills[index] = updated;
+    return { status: 200, body: updated, updatedSkills };
+  }
+
   if (method !== 'GET') return null;
 
   if (url.pathname === '/api/skills') {
@@ -113,4 +275,10 @@ export function resolveLocalApiRequest(requestUrl, skills, method = 'GET') {
   if (!skill) return { status: 404, body: { error: 'Not found' } };
   if (!isReadableSkill(skill)) return { status: 403, body: { error: 'Forbidden' } };
   return { status: 200, body: skill };
+}
+
+export async function persistLocalRegistry(filePath, registry) {
+  const tempPath = `${filePath}.${process.pid}.tmp`;
+  await writeFile(tempPath, `${JSON.stringify(registry, null, 4)}\n`, 'utf8');
+  await rename(tempPath, filePath);
 }
