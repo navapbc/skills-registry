@@ -24,6 +24,7 @@ import Base from '../../layouts/Base.astro';
 <script>
 import { fetchApi } from '../../lib/api.mjs';
 import { renderSkillDetail, renderSkillGrid, escapeHtml } from '../../lib/render.mjs';
+import { CATEGORIES } from '../../lib/categories.mjs';
 import { isFavorited, toggleFavorite, initFavoriteButtons, addInstalled } from '../../lib/favorites.mjs';
 import { track, referrerSource, debounce } from '../../lib/usage.mjs';
 import type { Skill } from '../../lib/types';
@@ -69,6 +70,10 @@ if (!slug) {
           class="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-plum-300 focus:border-plum-400 placeholder:text-gray-600"
         />
       </div>
+      <select id="skills-category" aria-label="Filter by category" class="text-sm border border-gray-200 rounded-lg bg-white px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-plum-300">
+        <option value="all">All categories</option>
+        ${CATEGORIES.filter(category => category.browsable).map(category => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`).join('')}
+      </select>
       <div class="flex gap-1.5">
         <button data-filter="all"       class="skills-filter-btn active text-xs px-3 py-1.5 rounded-lg border border-plum-600 bg-plum-600 text-white transition-colors">All</button>
         <button data-filter="org-wide"  class="skills-filter-btn text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-plum-300 transition-colors">Org-wide</button>
@@ -99,13 +104,14 @@ if (!slug) {
     <div id="skills-search-results" class="hidden">
       <p class="text-xs text-gray-600 mb-4" id="skills-search-summary"></p>
       <div id="skills-search-grid"></div>
-      <p class="text-sm text-gray-600 italic hidden" id="skills-no-results">No skills matched your search.</p>
+      <p class="text-sm text-gray-600 italic hidden" id="skills-no-results">No skills match these filters.</p>
     </div>
   `;
 
   let orgWide: Skill[] = [];
   let community: Skill[] = [];
   let activeFilter = 'all';
+  let activeCategory = 'all';
   let searchQuery = '';
   let lastResultCount = 0;
 
@@ -119,7 +125,7 @@ if (!slug) {
     const orgSection = document.getElementById('orgwide-section')!;
     const communitySection = document.getElementById('community-section')!;
 
-    if (searchQuery) {
+    if (searchQuery || activeCategory !== 'all') {
       listView.classList.add('hidden');
       searchResultsView.classList.remove('hidden');
 
@@ -128,17 +134,20 @@ if (!slug) {
         : activeFilter === 'community' ? community
         : [...orgWide, ...community];
       const matches = pool.filter(s =>
-        s.name?.toLowerCase().includes(q) ||
-        s.description?.toLowerCase().includes(q) ||
-        s.plugin?.toLowerCase().includes(q) ||
-        (s.tags ?? []).some((t: string) => t.toLowerCase().includes(q))
+        (activeCategory === 'all' || s.category === activeCategory) &&
+        (!q || s.name?.toLowerCase().includes(q) ||
+          s.description?.toLowerCase().includes(q) ||
+          s.plugin?.toLowerCase().includes(q) ||
+          (s.tags ?? []).some((t: string) => t.toLowerCase().includes(q)))
       );
 
       const summary = document.getElementById('skills-search-summary')!;
       const grid = document.getElementById('skills-search-grid')!;
       const noResults = document.getElementById('skills-no-results')!;
       lastResultCount = matches.length;
-      summary.textContent = `${matches.length} result${matches.length !== 1 ? 's' : ''} for "${searchQuery}"`;
+      const categoryLabel = CATEGORIES.find(category => category.id === activeCategory)?.label;
+      const filters = [categoryLabel, searchQuery ? `"${searchQuery}"` : ''].filter(Boolean).join(' · ');
+      summary.textContent = `${matches.length} result${matches.length !== 1 ? 's' : ''}${filters ? ` for ${filters}` : ''}`;
       noResults.classList.toggle('hidden', matches.length > 0);
       grid.innerHTML = matches.length ? renderSkillGrid(matches) : '';
       initGithubLinks();
@@ -180,8 +189,7 @@ if (!slug) {
         ? renderSkillGrid(community)
         : '<p class="text-sm text-gray-600 italic">No Claude Code Skills yet.</p>';
 
-      initGithubLinks();
-      initFavoriteButtons();
+      applyFilter();
     })
     .catch(err => {
       if (!err.message.startsWith('Unauthorized')) {
@@ -194,6 +202,11 @@ if (!slug) {
     searchQuery = (e.target as HTMLInputElement).value.trim();
     applyFilter();
     trackSearch();
+  });
+
+  document.getElementById('skills-category')?.addEventListener('change', e => {
+    activeCategory = (e.target as HTMLSelectElement).value;
+    applyFilter();
   });
 
   document.querySelectorAll<HTMLElement>('.skills-filter-btn').forEach(btn => {
