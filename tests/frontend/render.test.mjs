@@ -1,6 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import { escapeHtml, renderSkillCard, renderSkillDetail, renderPluginDetail, renderWhatsNewGroups, renderCategoryTiles, renderNewThisWeek, renderCategoryDetail } from '../../src/lib/render.mjs';
-import { CATEGORIES } from '../../src/lib/categories.mjs';
+import { CATEGORIES, getSkillCategories } from '../../src/lib/categories.mjs';
+
+describe('getSkillCategories', () => {
+  it('accepts multiple categories and legacy strings', () => {
+    expect(getSkillCategories(['build-and-ship', 'write-and-review'])).toEqual(['build-and-ship', 'write-and-review']);
+    expect(getSkillCategories('build-and-ship')).toEqual(['build-and-ship']);
+    expect(getSkillCategories('')).toEqual([]);
+    expect(getSkillCategories(undefined)).toEqual([]);
+  });
+});
 
 const baseSkill = {
   slug: 'test-skill',
@@ -35,6 +44,11 @@ describe('escapeHtml', () => {
 });
 
 describe('renderSkillCard', () => {
+  it('shows each assigned category badge', () => {
+    const html = renderSkillCard({ ...baseSkill, category: ['write-and-review', 'build-and-ship'] });
+    expect(html).toContain('Write &amp; Review');
+    expect(html).toContain('Build &amp; Ship');
+  });
   it('produces an anchor to the skill detail page', () => {
     const html = renderSkillCard(baseSkill);
     expect(html).toContain('href="/skills/test-skill"');
@@ -254,6 +268,11 @@ const catSkills = [
 ];
 
 describe('renderCategoryTiles', () => {
+  it('counts a multi-category skill in each assigned category', () => {
+    const skill = { ...catSkills[0], category: ['write-and-review', 'research-and-analyze'] };
+    const html = renderCategoryTiles(CATEGORIES.slice(0, 2), [skill]);
+    expect(html.match(/1 skill<\/span>/g)).toHaveLength(2);
+  });
   it('renders a tile for each browsable category', () => {
     const html = renderCategoryTiles(CATEGORIES, catSkills);
     expect(html).toContain('Write &amp; Review');
@@ -349,6 +368,11 @@ describe('renderCategoryDetail', () => {
     expect(html).toContain('href="/"');
     expect(html).toContain('Marketplace');
     expect(html).toContain('Write &amp; Review');
+  });
+
+  it('includes a skill whose category array contains the selected category', () => {
+    const skill = { ...catSkills[0], category: ['research-and-analyze', 'write-and-review'] };
+    expect(renderCategoryDetail(cat, [skill])).toContain('href="/skills/nava-labs-style"');
   });
 
   it('renders the hero with icon, description and skill count', () => {

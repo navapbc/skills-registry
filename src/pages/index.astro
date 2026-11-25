@@ -230,7 +230,7 @@ Promise.all([
   fetchApi('/skills'),
   fetchApi('/plugins'),
 ]).then(([{ skills }, { plugins }]: [{ skills: Skill[] }, { plugins: Plugin[] }]) => {
-  // Category tiles — skill count is driven by s.category membership over the
+  // Category tiles — skill count is driven by category membership over the
   // full /skills payload (includes org-wide skills), computed here rather than
   // via a scoped ?slugs= fetch (which poisoned the CloudFront cache).
   document.getElementById('category-grid')!.innerHTML = renderCategoryTiles(CATEGORIES, skills);

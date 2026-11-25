@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { CATEGORIES } from '../../lib/categories.mjs';
 ---
 
 <Base title="Edit a Skill" description="Edit your skill in the Nava Skills Registry.">
@@ -74,6 +75,17 @@ import Base from '../../layouts/Base.astro';
         <input id="skill-tags" type="text" placeholder="testing, documentation, accessibility" class="w-full text-sm border border-gray-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-plum-300" />
       </div>
 
+      <fieldset class="border-0 p-0 m-0">
+        <legend class="text-xs font-medium text-gray-700 mb-2">Categories</legend>
+        <div id="skill-categories" class="flex flex-wrap gap-3">
+          {CATEGORIES.map(category => (
+            <label class="flex items-center gap-1.5 text-sm text-gray-700 cursor-pointer">
+              <input type="checkbox" value={category.id} class="category-check" /> {category.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div>
         <label for="skill-content" class="text-xs font-medium text-gray-700 block mb-1">Prompt content (Markdown)</label>
         <textarea id="skill-content" rows="18" spellcheck="false" class="w-full text-sm font-mono border border-gray-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-plum-300"></textarea>
@@ -99,6 +111,7 @@ import Base from '../../layouts/Base.astro';
 
 <script>
 import { fetchApi } from '../../lib/api.mjs';
+import { getSkillCategories } from '../../lib/categories.mjs';
 import type { Skill } from '../../lib/types';
 
 /** Typed lookup for form fields that are guaranteed to exist in this page's markup. */
@@ -138,6 +151,21 @@ async function loadSkill() {
     field('skill-path').value = String(skill.path ?? '');
     field('skill-tags').value = (skill.tags ?? []).join(', ');
     field('skill-content').value = String(skill.content ?? '');
+
+    const categories = getSkillCategories(skill.category);
+    const categoryInputs = [...document.querySelectorAll<HTMLInputElement>('.category-check')];
+    categoryInputs.forEach(check => { check.checked = categories.includes(check.value); });
+    categories.filter(category => !categoryInputs.some(check => check.value === category)).forEach(category => {
+      const label = document.createElement('label');
+      label.className = 'flex items-center gap-1.5 text-sm text-gray-700 cursor-pointer';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.className = 'category-check';
+      checkbox.value = category;
+      checkbox.checked = true;
+      label.append(checkbox, document.createTextNode(` ${category}`));
+      document.getElementById('skill-categories')!.append(label);
+    });
 
     const compatibility = skill.compatibility ?? [];
     document.querySelectorAll<HTMLInputElement>('.compat-check').forEach(check => {
@@ -182,6 +210,7 @@ form.addEventListener('submit', async event => {
     name: field('skill-name').value.trim(),
     description: field('skill-description').value.trim(),
     compatibility,
+    category: [...document.querySelectorAll<HTMLInputElement>('.category-check:checked')].map(check => check.value),
     tags: field('skill-tags').value.split(',').map(tag => tag.trim()).filter(Boolean),
     content: field('skill-content').value,
   };

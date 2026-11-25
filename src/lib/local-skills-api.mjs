@@ -1,4 +1,5 @@
 import { rename, writeFile } from 'node:fs/promises';
+import { normalizeCategoryValue } from '../../functions/api/lib/categories.mjs';
 
 function isReadableSkill(skill) {
   return skill.status === 'approved' &&
@@ -52,6 +53,8 @@ export function resolveLocalApiRequest(requestUrl, registryOrSkills, method = 'G
     const required = ['slug', 'name', 'description', 'plugin', 'repo', 'path', 'author', 'compatibility', 'type'];
     const missing = required.filter((field) => body[field] === undefined || body[field] === '');
     if (missing.length) return { status: 400, body: { error: `Missing fields: ${missing.join(', ')}` } };
+    const category = normalizeCategoryValue(body.category);
+    if (category === null) return { status: 400, body: { error: 'category must be a string or an array of nonempty strings' } };
     if (skills.some((skill) => skill.slug === body.slug)) {
       return { status: 409, body: { error: `Slug "${body.slug}" already exists` } };
     }
@@ -69,6 +72,7 @@ export function resolveLocalApiRequest(requestUrl, registryOrSkills, method = 'G
       sensitive_data: body.sensitive_data ?? false,
       content: body.content ?? '',
       tags: body.tags ?? [],
+      category,
       last_updated: now,
     };
     return { status: 201, body: skill, updatedSkills: [...skills, skill] };
@@ -226,6 +230,8 @@ export function resolveLocalApiRequest(requestUrl, registryOrSkills, method = 'G
     }
 
     const existing = skills[index];
+    const category = body.category === undefined ? undefined : normalizeCategoryValue(body.category);
+    if (category === null) return { status: 400, body: { error: 'category must be a string or an array of nonempty strings' } };
     const updated = {
       ...existing,
       ...body,
@@ -237,6 +243,7 @@ export function resolveLocalApiRequest(requestUrl, registryOrSkills, method = 'G
       updated_by: LOCAL_ADMIN.user_id,
       status: body.status ?? existing.status,
       tags: body.tags ?? existing.tags ?? [],
+      ...(category !== undefined && { category }),
     };
     const updatedSkills = [...skills];
     updatedSkills[index] = updated;

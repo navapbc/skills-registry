@@ -15,6 +15,7 @@ export interface Skill {
   /** 'enterprise' for org-wide skills; absent or other values for community ones. */
   source?: string;
   tags?: string[];
+  category?: string | string[] | null;
   compatibility?: string[];
   last_updated?: string | null;
   [key: string]: unknown;

@@ -62,3 +62,10 @@ export const CATEGORIES = [
 ];
 
 export const CATEGORY_IDS = CATEGORIES.map(c => c.id);
+
+export function normalizeCategoryValue(value) {
+  if (value == null || value === '') return [];
+  if (typeof value === 'string') return [value];
+  if (!Array.isArray(value) || value.some(category => typeof category !== 'string' || !category)) return null;
+  return [...new Set(value)];
+}

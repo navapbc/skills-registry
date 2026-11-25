@@ -24,7 +24,7 @@ import Base from '../../layouts/Base.astro';
 <script>
 import { fetchApi } from '../../lib/api.mjs';
 import { renderSkillDetail, renderSkillGrid, escapeHtml } from '../../lib/render.mjs';
-import { CATEGORIES } from '../../lib/categories.mjs';
+import { CATEGORIES, getSkillCategories } from '../../lib/categories.mjs';
 import { isFavorited, toggleFavorite, initFavoriteButtons, addInstalled } from '../../lib/favorites.mjs';
 import { track, referrerSource, debounce } from '../../lib/usage.mjs';
 import type { Skill } from '../../lib/types';
@@ -138,7 +138,7 @@ if (!slug) {
       const normalizedQuery = searchQuery.toLowerCase();
       const skillsForSource = getSkillsForSourceFilter();
       const matches = skillsForSource.filter(skill =>
-        (activeCategory === 'all' || skill.category === activeCategory) &&
+        (activeCategory === 'all' || getSkillCategories(skill.category).includes(activeCategory)) &&
         (!normalizedQuery || skill.name?.toLowerCase().includes(normalizedQuery) ||
           skill.description?.toLowerCase().includes(normalizedQuery) ||
           skill.plugin?.toLowerCase().includes(normalizedQuery) ||

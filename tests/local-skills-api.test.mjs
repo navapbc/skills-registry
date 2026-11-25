@@ -94,6 +94,16 @@ describe('local skills API', () => {
     expect(original.name).toBe('Original skill');
   });
 
+  it('normalizes and persists multiple category IDs on skill updates', () => {
+    const result = resolveLocalApiRequest('/api/skills/public-skill', skills, 'PUT', {
+      category: ['build-and-ship', 'write-and-review'],
+    });
+    expect(result.updatedSkills[0].category).toEqual(['build-and-ship', 'write-and-review']);
+    expect(resolveLocalApiRequest('/api/skills/public-skill', skills, 'PUT', { category: 'build-and-ship' }).body.category)
+      .toEqual(['build-and-ship']);
+    expect(resolveLocalApiRequest('/api/skills/public-skill', skills, 'PUT', { category: [42] }).status).toBe(400);
+  });
+
   it('creates and deletes skills through the local API contract', () => {
     const newSkill = {
       slug: 'new-skill', name: 'New Skill', description: 'A new skill', plugin: 'alpha',

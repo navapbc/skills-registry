@@ -1,7 +1,12 @@
 // Category definitions for the homepage tiles and category detail pages.
 // Category membership (tiles' skill count, detail-page list, tag pills) is
-// driven by each skill's `category` field (s.category === cat.id), not a
-// per-category slug list.
+// driven by each skill's `category` field, not a per-category slug list.
+/** @param {string | string[] | null | undefined} category @returns {string[]} */
+export function getSkillCategories(category) {
+  if (Array.isArray(category)) return category.filter(Boolean);
+  return category ? [category] : [];
+}
+
 export const CATEGORIES = [
   {
     id: 'write-and-review',

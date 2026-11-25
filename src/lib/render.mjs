@@ -1,4 +1,4 @@
-import { CATEGORIES } from './categories.mjs';
+import { CATEGORIES, getSkillCategories } from './categories.mjs';
 import { renderIcon } from './icons.mjs';
 
 // Lookup for the skill-card category badge (id -> { label, accent_color, … }).
@@ -86,13 +86,10 @@ export function renderSkillCard(skill, showPlugin = true) {
   const compatStr = skill.compatibility.slice(0, 2).join(', ') +
     (skill.compatibility.length > 2 ? ` +${skill.compatibility.length - 2}` : '');
 
-  // Category badge: the skill's category display name tinted with its accent
-  // color, shown in place of the plugin tag. Falls back to the plugin tag
-  // (e.g. skills-registry) when the skill has no resolvable category.
-  const cat = skill.category ? CATEGORY_BY_ID.get(skill.category) : null;
+  const categories = getSkillCategories(skill.category).map(id => CATEGORY_BY_ID.get(id)).filter(Boolean);
   const pluginBadge = showPlugin
-    ? (cat
-      ? `<span class="px-1.5 py-0.5 text-xs font-medium rounded" style="color:${escapeHtml(cat.accent_color)};background:${escapeHtml(cat.accent_color)}22">${escapeHtml(cat.label)}</span>`
+    ? (categories.length
+      ? categories.map(category => `<span class="px-1.5 py-0.5 text-xs font-medium rounded" style="color:${escapeHtml(category.accent_color)};background:${escapeHtml(category.accent_color)}22">${escapeHtml(category.label)}</span>`).join('')
       : `<span class="px-1.5 py-0.5 text-xs font-medium bg-plum-50 text-plum-700 rounded">${escapeHtml(skill.plugin)}</span>`)
     : '';
   const agentBadge = skill.type === 'agent'
@@ -462,11 +459,11 @@ export function renderWhatsNewGroups(skills) {
 
 // Homepage category tiles. One tile per browsable category: top accent bar,
 // icon, display name, subtitle, and a dynamic skill count. Count is driven by
-// skill category membership (s.category === cat.id), which includes org-wide
+// skill category membership, which includes org-wide
 // skills. Whole tile links to the category detail page.
 export function renderCategoryTiles(categories, allSkills) {
   const tiles = categories.filter(cat => cat.browsable).map(cat => {
-    const count = allSkills.filter(s => s.category === cat.id).length;
+    const count = allSkills.filter(skill => getSkillCategories(skill.category).includes(cat.id)).length;
     const icon = renderIcon(cat.icon, { size: 22 });
     return `
       <a href="/category/${escapeHtml(cat.id)}"
@@ -499,8 +496,10 @@ export function renderNewThisWeek(allSkills, categories) {
   if (!newSkills.length) return '';
 
   function getCategoryLabel(skill) {
-    const cat = categories.find(c => c.id === skill.category);
-    return cat ? cat.label : '';
+    return getSkillCategories(skill.category)
+      .map(id => categories.find(category => category.id === id)?.label)
+      .filter(Boolean)
+      .join(', ');
   }
 
   const cards = newSkills.map(skill => {
@@ -577,7 +576,7 @@ function renderCategorySkillRow(skill) {
 }
 
 export function renderCategoryDetail(category, allSkills) {
-  const skills = allSkills.filter(s => s.category === category.id);
+  const skills = allSkills.filter(skill => getSkillCategories(skill.category).includes(category.id));
   const accent = category.accent_color || category.borderColor || '#6b7280';
   const icon = renderIcon(category.icon, { size: 28 });
 

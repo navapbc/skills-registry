@@ -2,7 +2,7 @@
     "skills": [
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
@@ -59,7 +59,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -88,7 +89,8 @@
             "type": "skill",
             "updated_at": "2026-09-03T00:32:43.502Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -117,7 +119,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -146,11 +149,12 @@
             "type": "skill",
             "updated_at": "2026-11-07T12:14:48.897Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -180,7 +184,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/1598889?v=4",
                 "name": "Meghana Khandekar",
@@ -210,7 +214,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "mkhandekar",
                 "name": "Meghana Khandekar",
@@ -240,7 +244,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "baonguyenNava",
                 "name": "baonguyenNava",
@@ -270,7 +274,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Yoom Lam",
                 "login": "yoomlam",
@@ -300,7 +304,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Joe Oakhart",
                 "avatar_url": "https://avatars.githubusercontent.com/u/207596960?v=4",
@@ -330,7 +334,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "name": "Bradley Smock",
@@ -360,7 +364,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "name": "Test",
@@ -390,7 +394,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/207596960?v=4",
                 "name": "Joe Oakhart",
@@ -445,7 +449,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -474,7 +479,8 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -503,7 +509,8 @@
             "type": "skill",
             "updated_at": "2026-11-03T12:15:52.776Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -532,7 +539,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -561,12 +569,15 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "michellethong@navapbc.com",
             "author_name": "Michelle Thong",
-            "category": "personal-productivity",
+            "category": [
+                "personal-productivity"
+            ],
             "committer": {
                 "login": "yoomlam",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -623,12 +634,15 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "rynbennett@navapbc.com",
             "author_name": "Ryn Bennett",
-            "category": "research-and-analyze",
+            "category": [
+                "research-and-analyze"
+            ],
             "committer": {
                 "name": "Yoom Lam",
                 "date": "2026-07-28T22:40:07Z",
@@ -695,7 +709,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -724,11 +739,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-07-13T19:20:54Z",
                 "name": "Ryan Lewis",
@@ -758,7 +774,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
                 "login": "bradleysmock",
@@ -813,7 +829,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -842,11 +859,12 @@
             "type": "skill",
             "updated_at": "2026-09-03T00:32:43.502Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-03-23T20:31:51Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
@@ -876,7 +894,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "name": "Howie Bollinger",
@@ -906,7 +924,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-11T16:08:24Z",
                 "name": "bhodges-navapbc",
@@ -961,11 +979,12 @@
             "type": "skill",
             "updated_at": "2026-10-26T20:15:50.630Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "date": "2026-04-01T20:16:01Z",
@@ -1020,11 +1039,12 @@
             "type": "skill",
             "updated_at": "2026-11-05T20:13:16.165Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Yoom Lam",
                 "login": "yoomlam",
@@ -1079,11 +1099,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "login": "bradleysmock",
@@ -1138,11 +1159,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -1172,7 +1194,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/7612347?v=4",
                 "date": "2026-10-22T22:20:42Z",
@@ -1227,7 +1249,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -1256,11 +1279,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "login": "yoomlam",
@@ -1290,7 +1314,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/12240896?v=4",
                 "date": "2026-11-20T19:24:19Z",
@@ -1320,7 +1344,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-02-26T22:17:05Z",
                 "login": "etburke",
@@ -1350,7 +1374,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-03T22:45:12Z",
                 "login": "bhanuprasad14",
@@ -1380,7 +1404,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie Bollinger",
                 "date": "2026-06-11T21:58:56Z",
@@ -1410,7 +1434,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "fg-nava",
                 "name": "fg-nava",
@@ -1440,7 +1464,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/7612347?v=4",
                 "date": "2026-10-28T15:21:28Z",
@@ -1470,7 +1494,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/299637410?v=4",
                 "date": "2026-10-19T11:39:36Z",
@@ -1500,7 +1524,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-03T00:58:39Z",
                 "login": "bhanuprasad14",
@@ -1572,11 +1596,13 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "write-and-review"
+            "category": [
+                "write-and-review"
+            ]
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-06-10T13:18:30Z",
@@ -1606,7 +1632,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "KaylynTV39",
                 "date": "2026-02-19T16:30:09Z",
@@ -1636,7 +1662,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-22T14:51:33Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/1598889?v=4",
@@ -1666,7 +1692,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "login": "yoomlam",
@@ -1721,7 +1747,8 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -1750,11 +1777,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-15T15:51:27Z",
@@ -1809,11 +1837,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-20T02:21:38Z",
                 "name": "Test",
@@ -1843,7 +1872,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "date": "2026-05-29T21:51:29Z",
@@ -1873,7 +1902,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Thomas Burke",
                 "login": "etburke",
@@ -1903,7 +1932,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-10-28T16:43:46Z",
@@ -1958,11 +1987,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/14100746?v=4",
                 "login": "KayTV",
@@ -2017,11 +2047,12 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -2076,12 +2107,15 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "nataliewatkins@navapbc.com",
             "author_name": "Natalie Watkins",
-            "category": "research-and-analyze",
+            "category": [
+                "research-and-analyze"
+            ],
             "committer": {
                 "date": "2026-07-28T22:40:07Z",
                 "login": "yoomlam",
@@ -2131,7 +2165,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-07-02T06:50:41Z",
                 "name": "Meghana Khandekar",
@@ -2161,7 +2195,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Meghana Khandekar",
                 "login": "mkhandekar",
@@ -2191,7 +2225,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "login": "dbollinger",
@@ -2221,7 +2255,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/12240896?v=4",
                 "date": "2026-11-20T19:24:19Z",
@@ -2251,7 +2285,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -2282,7 +2316,9 @@
         {
             "author": "nava-workflows@navapbc.com",
             "author_name": "Operations and Automation",
-            "category": "build-and-ship",
+            "category": [
+                "build-and-ship"
+            ],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/288133409?v=4",
                 "date": "2026-10-14T23:38:32Z",
@@ -2315,7 +2351,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Yoom Lam",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -2370,11 +2406,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
                 "login": "bradleysmock",
@@ -2429,11 +2466,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Jeff Collar",
                 "date": "2026-06-12T16:23:56Z",
@@ -2463,7 +2501,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Yoom Lam",
                 "date": "2026-06-10T21:04:16Z",
@@ -2493,7 +2531,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-04-01T20:16:01Z",
                 "login": "bradleysmock",
@@ -2548,11 +2586,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "login": "dbollinger",
@@ -2607,7 +2646,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -2636,7 +2676,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -2665,7 +2706,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -2694,11 +2736,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/12240896?v=4",
                 "date": "2026-11-20T19:24:19Z",
@@ -2728,7 +2771,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "name": "Howie",
@@ -2783,11 +2826,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-27T20:32:00Z",
                 "login": "bhanuprasad14",
@@ -2817,7 +2861,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -2847,7 +2891,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bhanuprasad14",
                 "name": "Test",
@@ -2877,7 +2921,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "login": "dbollinger",
@@ -2907,7 +2951,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-10T13:18:30Z",
@@ -2937,7 +2981,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/299637410?v=4",
                 "date": "2026-11-03T08:17:44Z",
@@ -2992,7 +3036,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3021,7 +3066,8 @@
             "type": "skill",
             "updated_at": "2026-07-31T00:38:42.065Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3050,7 +3096,8 @@
             "type": "skill",
             "updated_at": "2026-11-19T20:13:04.620Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3079,11 +3126,12 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-03T21:10:04Z",
                 "login": "bhanuprasad14",
@@ -3113,7 +3161,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
                 "login": "etburke",
@@ -3143,7 +3191,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
                 "date": "2026-03-23T20:31:51Z",
@@ -3173,7 +3221,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie Bollinger",
                 "date": "2026-06-11T21:58:56Z",
@@ -3228,7 +3276,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3257,11 +3306,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "date": "2026-03-23T20:31:51Z",
@@ -3316,7 +3366,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3345,7 +3396,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3374,11 +3426,12 @@
             "type": "skill",
             "updated_at": "2026-11-09T20:12:42.958Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "etburke",
                 "name": "Thomas Burke",
@@ -3433,7 +3486,8 @@
             "type": "skill",
             "updated_at": "2026-11-20T20:16:56.964Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -3462,11 +3516,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "mkhandekar",
                 "name": "Meghana Khandekar",
@@ -3496,7 +3551,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-06T00:05:56Z",
                 "name": "bhodges-navapbc",
@@ -3551,12 +3606,15 @@
             "type": "skill",
             "updated_at": "2026-09-03T00:32:43.502Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "sha@navapbc.com",
             "author_name": "Sha Hwang",
-            "category": "write-and-review",
+            "category": [
+                "write-and-review"
+            ],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -3588,7 +3646,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "KaylynTV39",
                 "avatar_url": "https://avatars.githubusercontent.com/u/14100746?v=4",
@@ -3643,11 +3701,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-05T22:15:40Z",
                 "login": "JoeOakhartNava",
@@ -3677,7 +3736,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/7612347?v=4",
                 "date": "2026-10-22T22:20:42Z",
@@ -3707,7 +3766,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-02T21:11:10Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -3778,7 +3837,9 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "team-automations"
+            "category": [
+                "team-automations"
+            ]
         },
         {
             "author": "navapbc",
@@ -3807,11 +3868,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/207596960?v=4",
                 "date": "2026-05-05T22:15:40Z",
@@ -3866,11 +3928,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-10-23T15:43:41Z",
@@ -3900,7 +3963,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "date": "2026-06-02T13:44:17Z",
@@ -3930,7 +3993,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "login": "TESTPERSONAL",
@@ -3960,7 +4023,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "date": "2026-06-15T15:51:27Z",
@@ -3990,7 +4053,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie Bollinger",
                 "date": "2026-05-11T15:10:21Z",
@@ -4020,7 +4083,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "claude",
                 "name": "Claude",
@@ -4050,7 +4113,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bhanuprasad14",
                 "name": "Test",
@@ -4105,7 +4168,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -4134,11 +4198,12 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-10-28T16:43:46Z",
@@ -4193,7 +4258,8 @@
             "type": "skill",
             "updated_at": "2026-08-05T00:36:29.852Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -4222,11 +4288,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-10-23T15:43:41Z",
@@ -4256,7 +4323,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-02-05T17:40:29Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
@@ -4286,7 +4353,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
                 "date": "2026-04-01T21:03:50Z",
@@ -4316,7 +4383,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "date": "2026-05-28T17:48:46Z",
@@ -4371,11 +4438,12 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-02T00:49:44Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/126526757?v=4",
@@ -4430,11 +4498,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "name": "Test",
@@ -4489,11 +4558,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "date": "2026-06-10T13:18:30Z",
@@ -4548,11 +4618,12 @@
             "type": "skill",
             "updated_at": "2026-07-31T00:38:42.065Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
                 "name": "Bradley Smock",
@@ -4582,7 +4653,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-10-28T16:43:46Z",
@@ -4637,11 +4708,12 @@
             "type": "skill",
             "updated_at": "2026-10-22T00:29:23.747Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "etburke",
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
@@ -4671,7 +4743,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-15T15:51:27Z",
                 "name": "Howie",
@@ -4726,7 +4798,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -4755,7 +4828,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -4784,11 +4858,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/12240896?v=4",
                 "date": "2026-11-20T19:24:19Z",
@@ -4818,7 +4893,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-21T17:00:24Z",
                 "name": "Meghana Khandekar",
@@ -4848,7 +4923,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/6664588?v=4",
                 "name": "Test",
@@ -4878,7 +4953,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "date": "2026-06-03T16:08:59Z",
@@ -4933,12 +5008,15 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "ryan@navapbc.com",
             "author_name": "Ryan Sibley",
-            "category": "write-and-review",
+            "category": [
+                "write-and-review"
+            ],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/288133409?v=4",
                 "date": "2026-10-16T19:59:12Z",
@@ -5021,11 +5099,13 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "build-and-ship"
+            "category": [
+                "build-and-ship"
+            ]
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-29T21:51:29Z",
                 "name": "Yoom Lam",
@@ -5080,11 +5160,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-08-25T11:41:46Z",
                 "login": "RebarBotNava",
@@ -5114,7 +5195,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-15T15:51:27Z",
@@ -5186,11 +5267,13 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "write-and-review"
+            "category": [
+                "write-and-review"
+            ]
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "JoeOakhartNava",
                 "date": "2026-05-05T22:15:40Z",
@@ -5220,7 +5303,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -5250,7 +5333,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "KayTV",
                 "avatar_url": "https://avatars.githubusercontent.com/u/14100746?v=4",
@@ -5305,7 +5388,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "jacquelinesiotto@navapbc.com",
@@ -5352,11 +5436,13 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "write-and-review"
+            "category": [
+                "write-and-review"
+            ]
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "date": "2026-06-10T21:04:16Z",
@@ -5411,7 +5497,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -5440,11 +5527,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "date": "2026-03-23T15:27:06Z",
@@ -5474,7 +5562,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "TESTPERSONAL",
                 "avatar_url": "https://avatars.githubusercontent.com/u/6664588?v=4",
@@ -5529,11 +5617,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
@@ -5588,11 +5677,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -5622,7 +5712,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -5652,7 +5742,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/12240896?v=4",
                 "date": "2026-11-20T19:24:19Z",
@@ -5682,7 +5772,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "etburke",
                 "name": "Thomas Burke",
@@ -5712,7 +5802,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "login": "bhanuprasad14",
@@ -5742,7 +5832,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "dbollinger",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -5772,7 +5862,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "name": "Test",
@@ -5802,7 +5892,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Ryan Hansz",
                 "avatar_url": "https://avatars.githubusercontent.com/u/63253539?v=4",
@@ -5857,11 +5947,12 @@
             "type": "skill",
             "updated_at": "2026-09-03T00:32:43.502Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "date": "2026-06-06T01:13:37Z",
@@ -5916,7 +6007,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -5945,7 +6037,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -5974,7 +6067,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -6003,7 +6097,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -6032,11 +6127,12 @@
             "type": "skill",
             "updated_at": "2026-09-15T20:15:17.517Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Thomas Burke",
                 "date": "2026-03-12T17:58:29Z",
@@ -6091,11 +6187,12 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "name": "Bradley Smock",
@@ -6126,7 +6223,9 @@
         {
             "author": "michellethong@navapbc.com",
             "author_name": "Michelle Thong",
-            "category": "personal-productivity",
+            "category": [
+                "personal-productivity"
+            ],
             "committer": {
                 "name": "Yoom Lam",
                 "login": "yoomlam",
@@ -6159,7 +6258,9 @@
         {
             "author": "ernesttanson@navapbc.com",
             "author_name": "Ernest Tanson",
-            "category": "research-and-analyze",
+            "category": [
+                "research-and-analyze"
+            ],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -6231,11 +6332,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-03-23T20:31:51Z",
                 "login": "bradleysmock",
@@ -6265,7 +6367,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "login": "bradleysmock",
@@ -6320,11 +6422,12 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "date": "2026-03-25T18:37:29Z",
@@ -6354,7 +6457,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie Bollinger",
                 "date": "2026-05-11T15:10:21Z",
@@ -6384,7 +6487,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -6414,7 +6517,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "login": "bhanuprasad14",
@@ -6444,7 +6547,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-10T13:18:30Z",
@@ -6499,11 +6602,12 @@
             "type": "skill",
             "updated_at": "2026-09-08T16:19:19.959Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-15T15:51:27Z",
@@ -6533,7 +6637,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-04-01T20:16:01Z",
                 "name": "Bradley Smock",
@@ -6564,7 +6668,9 @@
         {
             "author": "kellyfeeney@navapbc.com",
             "author_name": "Kelly Feeney",
-            "category": "team-automations",
+            "category": [
+                "team-automations"
+            ],
             "committer": {
                 "name": "Yoom Lam",
                 "login": "yoomlam",
@@ -6610,7 +6716,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-03-23T20:31:51Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
@@ -6640,7 +6746,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/126526757?v=4",
                 "name": "bhodges-navapbc",
@@ -6695,11 +6801,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "date": "2026-06-03T19:55:53Z",
@@ -6729,7 +6836,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-27T23:13:04Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
@@ -6759,7 +6866,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Joe Oakhart",
                 "date": "2026-05-05T22:15:40Z",
@@ -6789,7 +6896,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "date": "2026-03-18T20:30:08Z",
@@ -6819,7 +6926,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "mkhandekar",
                 "avatar_url": "https://avatars.githubusercontent.com/u/1598889?v=4",
@@ -6849,7 +6956,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "login": "bhanuprasad14",
@@ -6917,11 +7024,13 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "write-and-review"
+            "category": [
+                "write-and-review"
+            ]
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Joe Oakhart",
                 "login": "JoeOakhartNava",
@@ -6976,11 +7085,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "login": "bhanuprasad14",
@@ -7010,7 +7120,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Billy Hunt",
                 "login": "billyhunt",
@@ -7040,7 +7150,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-03-23T20:31:51Z",
                 "login": "bradleysmock",
@@ -7070,7 +7180,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-10T13:18:30Z",
@@ -7125,7 +7235,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7154,11 +7265,12 @@
             "type": "skill",
             "updated_at": "2026-09-10T04:17:37.728Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/299637410?v=4",
                 "login": "RebarBotNava",
@@ -7188,7 +7300,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Joe Oakhart",
                 "login": "JoeOakhartNava",
@@ -7243,7 +7355,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7272,7 +7385,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7301,11 +7415,12 @@
             "type": "skill",
             "updated_at": "2026-08-27T23:13:03.501Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
                 "date": "2026-02-05T17:40:29Z",
@@ -7335,7 +7450,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-29T21:51:29Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -7390,11 +7505,12 @@
             "type": "skill",
             "updated_at": "2026-11-17T00:21:34.057Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "login": "bradleysmock",
@@ -7424,7 +7540,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Bradley Smock",
                 "login": "bradleysmock",
@@ -7479,11 +7595,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "KayTV",
                 "name": "KaylynTV39",
@@ -7538,7 +7655,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "nava-workflows@navapbc.com",
@@ -7579,7 +7697,8 @@
             "updated_at": "2026-10-17T00:28:09.568Z",
             "usage_frequency": "A few times per month",
             "version": "1.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7608,7 +7727,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7637,7 +7757,8 @@
             "type": "skill",
             "updated_at": "2026-10-29T20:13:45.249Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7666,7 +7787,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "ryan@navapbc.com",
@@ -7711,7 +7833,9 @@
             "visibility": "public",
             "updated_by": "dianaolympia@navapbc.com",
             "tags": [],
-            "category": "write-and-review"
+            "category": [
+                "write-and-review"
+            ]
         },
         {
             "author": "navapbc",
@@ -7740,7 +7864,8 @@
             "type": "skill",
             "updated_at": "2026-11-20T20:16:56.964Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7769,7 +7894,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7798,11 +7924,12 @@
             "type": "skill",
             "updated_at": "2026-09-08T16:19:19.959Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bhanuprasad14",
                 "date": "2026-06-02T22:10:46Z",
@@ -7857,7 +7984,8 @@
             "type": "skill",
             "updated_at": "2026-07-31T00:38:42.065Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -7886,11 +8014,12 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "date": "2026-06-03T05:36:32Z",
@@ -7945,11 +8074,12 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -8004,7 +8134,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -8033,11 +8164,12 @@
             "type": "skill",
             "updated_at": "2026-10-29T00:23:39.014Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "login": "bhanuprasad14",
@@ -8067,7 +8199,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-06-15T15:51:27Z",
@@ -8097,7 +8229,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-10T13:18:30Z",
@@ -8152,11 +8284,12 @@
             "type": "skill",
             "updated_at": "2026-09-03T00:32:43.502Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "TESTPERSONAL",
                 "date": "2026-05-21T22:52:15Z",
@@ -8186,7 +8319,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "name": "Yoom Lam",
@@ -8216,7 +8349,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bhanuprasad14",
                 "date": "2026-06-03T18:05:35Z",
@@ -8246,7 +8379,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
                 "login": "etburke",
@@ -8301,11 +8434,12 @@
             "type": "skill",
             "updated_at": "2026-10-26T20:15:50.630Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/9194239?v=4",
                 "login": "bradleysmock",
@@ -8335,7 +8469,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/126526757?v=4",
                 "name": "bhodges-navapbc",
@@ -8390,11 +8524,12 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "login": "yoomlam",
@@ -8449,11 +8584,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-10T13:18:30Z",
@@ -8484,7 +8620,9 @@
         {
             "author": "clare@navapbc.com",
             "author_name": "Clare Rogoyska",
-            "category": "team-automations",
+            "category": [
+                "team-automations"
+            ],
             "committer": {
                 "date": "2026-07-28T22:40:07Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -8556,11 +8694,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "login": "dbollinger",
@@ -8590,7 +8729,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
                 "login": "etburke",
@@ -8645,7 +8784,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -8674,7 +8814,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -8703,7 +8844,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -8732,11 +8874,12 @@
             "type": "skill",
             "updated_at": "2026-08-17T20:11:15.793Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Thomas Burke",
                 "date": "2026-03-13T22:59:24Z",
@@ -8766,7 +8909,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Howie",
                 "date": "2026-06-10T13:18:30Z",
@@ -8797,7 +8940,9 @@
         {
             "author": "sha@navapbc.com",
             "author_name": "Sha Hwang",
-            "category": "write-and-review",
+            "category": [
+                "write-and-review"
+            ],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -8854,11 +8999,12 @@
             "type": "skill",
             "updated_at": "2026-09-22T20:14:49.463Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "name": "Howie Bollinger",
@@ -8913,7 +9059,8 @@
             "type": "skill",
             "updated_at": "2026-11-10T20:12:30.885Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -8942,11 +9089,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
                 "date": "2026-10-23T15:43:41Z",
@@ -9001,11 +9149,14 @@
             "type": "skill",
             "updated_at": "2026-10-22T00:29:23.747Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "build-and-ship",
+            "category": [
+                "build-and-ship"
+            ],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "date": "2026-07-28T22:40:07Z",
@@ -9035,7 +9186,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "bradleysmock",
                 "date": "2026-03-23T20:31:51Z",
@@ -9065,7 +9216,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Yoom Lam",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -9095,7 +9246,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -9150,11 +9301,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-22T14:51:33Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/1598889?v=4",
@@ -9184,7 +9336,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Jeff Collar",
                 "date": "2026-06-12T16:23:56Z",
@@ -9214,7 +9366,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-15T15:51:27Z",
                 "avatar_url": "https://avatars.githubusercontent.com/u/2576618?v=4",
@@ -9269,12 +9421,15 @@
             "type": "skill",
             "updated_at": "2026-11-06T20:13:09.526Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "joseoyola@navapbc.com",
             "author_name": "Jose Oyola-Sepulveda",
-            "category": "write-and-review",
+            "category": [
+                "write-and-review"
+            ],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "name": "Yoom Lam",
@@ -9321,7 +9476,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/1598889?v=4",
                 "login": "mkhandekar",
@@ -9351,7 +9506,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "etburke",
                 "name": "Thomas Burke",
@@ -9382,7 +9537,9 @@
         {
             "author": "kaylynvannorstrand@navapbc.com",
             "author_name": "Kaylyn Van Norstrand",
-            "category": "personal-productivity",
+            "category": [
+                "personal-productivity"
+            ],
             "committer": {
                 "date": "2026-07-28T22:40:07Z",
                 "login": "yoomlam",
@@ -9428,7 +9585,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Thomas Burke",
                 "date": "2026-02-05T17:40:29Z",
@@ -9458,7 +9615,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-06-07T19:29:28Z",
                 "name": "Test",
@@ -9489,7 +9646,7 @@
         {
             "author": "nava-workflows@navapbc.com",
             "author_name": "Operations and Automation",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
                 "date": "2026-07-28T22:40:07Z",
@@ -9535,7 +9692,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Thomas Burke",
                 "login": "etburke",
@@ -9566,7 +9723,9 @@
         {
             "author": "kellyfeeney@navapbc.com",
             "author_name": "Kelly Feeney",
-            "category": "research-and-analyze",
+            "category": [
+                "research-and-analyze"
+            ],
             "committer": {
                 "login": "yoomlam",
                 "date": "2026-07-28T22:40:07Z",
@@ -9635,7 +9794,8 @@
             "type": "skill",
             "updated_at": "2026-11-18T08:15:02.340Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -9664,11 +9824,12 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "name": "Test",
                 "login": "TESTPERSONAL",
@@ -9698,7 +9859,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "login": "yoomlam",
                 "avatar_url": "https://avatars.githubusercontent.com/u/55255674?v=4",
@@ -9753,7 +9914,8 @@
             "type": "skill",
             "updated_at": "2026-10-26T20:15:50.630Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -9782,7 +9944,8 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -9811,12 +9974,15 @@
             "type": "skill",
             "updated_at": "2026-10-23T16:17:22.962Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "brendaruelasvelasquez@navapbc.com",
             "author_name": "Brenda R Velasquez",
-            "category": "write-and-review",
+            "category": [
+                "write-and-review"
+            ],
             "committer": {
                 "login": "yoomlam",
                 "name": "Yoom Lam",
@@ -9890,11 +10056,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-11T15:10:21Z",
                 "login": "dbollinger",
@@ -9924,7 +10091,7 @@
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "date": "2026-05-25T04:07:00Z",
                 "login": "bhanuprasad14",
@@ -9979,7 +10146,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -10008,7 +10176,8 @@
             "type": "skill",
             "updated_at": "2026-08-03T20:37:42.836Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -10037,11 +10206,12 @@
             "type": "skill",
             "updated_at": "2026-09-03T00:32:43.502Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/19843?v=4",
                 "name": "Test",
@@ -10096,7 +10266,8 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
@@ -10125,11 +10296,12 @@
             "type": "skill",
             "updated_at": "2026-10-05T20:42:16.082Z",
             "version": "1.0.0",
-            "visibility": "public"
+            "visibility": "public",
+            "category": []
         },
         {
             "author": "navapbc",
-            "category": "",
+            "category": [],
             "committer": {
                 "avatar_url": "https://avatars.githubusercontent.com/u/436070?v=4",
                 "login": "etburke",

@@ -5,9 +5,7 @@ import { catLabel, catSelectOptions, tagChips, compatChips, COMPAT_OPTIONS } fro
 
 // This tab manages org-wide skills only. Community (GitHub-sourced) skills —
 // surfaced in the UI as "Claude Code skills" — are
-// excluded so they can't be edited here — their category/compatibility edits
-// would be overwritten by the next sync anyway, and they belong to the browse
-// surfaces, not admin curation. "Org-wide" is defined the same way as site-wide:
+// excluded from this tab. "Org-wide" is defined the same way as site-wide:
 // source === 'enterprise' (see src/lib/parse-skill.mjs, src/lib/render.mjs).
 export function orgWideOnly(skills) {
   return (skills ?? []).filter(s => s.source === 'enterprise');
@@ -65,9 +63,9 @@ export async function load(panel) {
           <td colspan="7" class="py-3 px-2">
             <div class="flex flex-wrap items-end gap-3">
               <div>
-                <label class="text-xs text-gray-600 block mb-1">Category</label>
-                <select class="content-cat-select text-sm border border-gray-200 rounded px-2 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-plum-300">
-                  ${catSelectOptions(s.category)}
+                <label class="text-xs text-gray-600 block mb-1">Categories</label>
+                <select multiple aria-label="Categories" class="content-cat-select text-sm border border-gray-200 rounded px-2 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-plum-300">
+                  ${catSelectOptions(s.category, { multiple: true })}
                 </select>
               </div>
               <div class="flex-1 min-w-56">
@@ -126,7 +124,7 @@ export async function load(panel) {
         <thead><tr class="text-left text-xs text-gray-500 border-b border-gray-200">
           <th class="pb-2 font-medium pr-2">Name</th>
           <th class="pb-2 font-medium pr-2">Type</th>
-          <th class="pb-2 font-medium pr-2">Category</th>
+          <th class="pb-2 font-medium pr-2">Categories</th>
           <th class="pb-2 font-medium pr-2">Tags</th>
           <th class="pb-2 font-medium pr-2">Visibility</th>
           <th class="pb-2 font-medium pr-2">Compatibility</th>
@@ -157,7 +155,7 @@ export async function load(panel) {
         const editRow = btn.closest('.edit-content-row');
         const dataRow = editRow.previousElementSibling;
         const slug = editRow.querySelector('.content-tags-input').dataset.slug;
-        const category = editRow.querySelector('.content-cat-select').value;
+        const category = [...editRow.querySelector('.content-cat-select').selectedOptions].map(option => option.value);
         const tags = editRow.querySelector('.content-tags-input').value.split(',').map(t => t.trim()).filter(Boolean);
         const visibility = editRow.querySelector('.content-visibility-select').value;
         const compatibility = [...editRow.querySelectorAll('.content-compat-cb:checked')].map(cb => cb.value);
@@ -166,6 +164,8 @@ export async function load(panel) {
         btn.textContent = 'Saving…';
         try {
           await apiPut(`/skills/${encodeURIComponent(slug)}`, { category, tags, visibility, compatibility });
+          const item = items.find(skill => skill.slug === slug);
+          if (item) Object.assign(item, { category, tags, visibility, compatibility });
           // Refresh display cells in data row
           const cells = dataRow.querySelectorAll('td');
           cells[2].textContent = catLabel(category);

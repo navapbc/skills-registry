@@ -174,6 +174,33 @@ describe('POST /api/skills', () => {
 });
 
 describe('PUT /api/skills/:slug', () => {
+  it('stores multiple categories and rejects malformed category values', async () => {
+    mockSend
+      .mockResolvedValueOnce({ Item: MAINTAIN_RECORD })
+      .mockResolvedValueOnce({ Item: { slug: 'other-skill', created_by: 'other', status: 'approved' } })
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({});
+
+    const response = await app.request('/api/skills/other-skill', {
+      method: 'PUT',
+      headers: { Cookie: makeSessionCookie('maintain@navapbc.com'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category: ['build-and-ship', 'write-and-review'] }),
+    });
+    expect(response.status).toBe(200);
+    expect((await response.json()).category).toEqual(['build-and-ship', 'write-and-review']);
+
+    mockSend.mockReset();
+    mockSend
+      .mockResolvedValueOnce({ Item: MAINTAIN_RECORD })
+      .mockResolvedValueOnce({ Item: { slug: 'other-skill', created_by: 'other', status: 'approved' } });
+    const invalid = await app.request('/api/skills/other-skill', {
+      method: 'PUT',
+      headers: { Cookie: makeSessionCookie('maintain@navapbc.com'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category: [42] }),
+    });
+    expect(invalid.status).toBe(400);
+  });
+
   it('allows maintain to edit another user skill', async () => {
     mockSend
       .mockResolvedValueOnce({ Item: MAINTAIN_RECORD })
@@ -534,7 +561,7 @@ describe('PUT /api/skills/:slug — provenance field protection', () => {
 
     expect(capturedItem?.status).toBe('approved');
     expect(capturedItem?.tags).toEqual(['productivity']);
-    expect(capturedItem?.category).toBe('planning');
+    expect(capturedItem?.category).toEqual(['planning']);
     expect(capturedItem?.source).toBe('github');
     expect(capturedItem?.created_by).toBe('other@navapbc.com');
   });
