@@ -24,7 +24,7 @@ import Base from '../../layouts/Base.astro';
 <script>
 import { fetchApi } from '../../lib/api.mjs';
 import { renderSkillDetail, renderSkillGrid, escapeHtml } from '../../lib/render.mjs';
-import { CATEGORIES, getSkillCategories } from '../../lib/categories.mjs';
+import { CATEGORIES, matchesSelectedCategories } from '../../lib/categories.mjs';
 import { isFavorited, toggleFavorite, initFavoriteButtons, addInstalled } from '../../lib/favorites.mjs';
 import { track, referrerSource, debounce } from '../../lib/usage.mjs';
 import type { Skill } from '../../lib/types';
@@ -70,10 +70,18 @@ if (!slug) {
           class="w-full pl-9 pr-4 py-2 text-sm border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-plum-300 focus:border-plum-400 placeholder:text-gray-600"
         />
       </div>
-      <select id="skills-category" aria-label="Filter by category" class="text-sm border border-gray-200 rounded-lg bg-white px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-plum-300">
-        <option value="all">All categories</option>
-        ${CATEGORIES.filter(category => category.browsable).map(category => `<option value="${escapeHtml(category.id)}">${escapeHtml(category.label)}</option>`).join('')}
-      </select>
+      <details id="skills-category" class="relative">
+        <summary class="cursor-pointer text-sm border border-gray-200 rounded-lg bg-white px-3 py-2 text-gray-700 focus:outline-none focus:ring-2 focus:ring-plum-300"><span id="skills-category-label">All categories</span></summary>
+        <div class="absolute z-20 mt-1 w-56 max-w-[90vw] bg-white border border-gray-200 rounded shadow-lg p-3">
+          <fieldset class="border-0 p-0 m-0">
+            <legend class="sr-only">Filter by category</legend>
+            <div class="space-y-2">
+              ${CATEGORIES.filter(category => category.browsable).map(category => `<label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" class="skills-category-option" value="${escapeHtml(category.id)}" /> <span>${escapeHtml(category.label)}</span></label>`).join('')}
+            </div>
+          </fieldset>
+          <button type="button" id="skills-category-clear" class="mt-3 text-xs text-plum-600 hover:text-plum-700">Clear categories</button>
+        </div>
+      </details>
       <div class="flex gap-1.5">
         <button data-filter="all"       class="skills-filter-btn active text-xs px-3 py-1.5 rounded-lg border border-plum-600 bg-plum-600 text-white transition-colors">All</button>
         <button data-filter="org-wide"  class="skills-filter-btn text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-plum-300 transition-colors">Org-wide</button>
@@ -111,7 +119,7 @@ if (!slug) {
   let orgWide: Skill[] = [];
   let community: Skill[] = [];
   let activeFilter = 'all';
-  let activeCategory = 'all';
+  let activeCategories: string[] = [];
   let searchQuery = '';
   let lastResultCount = 0;
 
@@ -131,14 +139,14 @@ if (!slug) {
     const orgSection = document.getElementById('orgwide-section')!;
     const communitySection = document.getElementById('community-section')!;
 
-    if (searchQuery || activeCategory !== 'all') {
+    if (searchQuery || activeCategories.length > 0) {
       listView.classList.add('hidden');
       searchResultsView.classList.remove('hidden');
 
       const normalizedQuery = searchQuery.toLowerCase();
       const skillsForSource = getSkillsForSourceFilter();
       const matches = skillsForSource.filter(skill =>
-        (activeCategory === 'all' || getSkillCategories(skill.category).includes(activeCategory)) &&
+        matchesSelectedCategories(skill.category, activeCategories) &&
         (!normalizedQuery || skill.name?.toLowerCase().includes(normalizedQuery) ||
           skill.description?.toLowerCase().includes(normalizedQuery) ||
           skill.plugin?.toLowerCase().includes(normalizedQuery) ||
@@ -149,8 +157,8 @@ if (!slug) {
       const grid = document.getElementById('skills-search-grid')!;
       const noResults = document.getElementById('skills-no-results')!;
       lastResultCount = matches.length;
-      const categoryLabel = CATEGORIES.find(category => category.id === activeCategory)?.label;
-      const filters = [categoryLabel, searchQuery ? `"${searchQuery}"` : ''].filter(Boolean).join(' · ');
+      const categoryLabels = CATEGORIES.filter(category => activeCategories.includes(category.id)).map(category => category.label).join(', ');
+      const filters = [categoryLabels, searchQuery ? `"${searchQuery}"` : ''].filter(Boolean).join(' · ');
       summary.textContent = `${matches.length} result${matches.length !== 1 ? 's' : ''}${filters ? ` for ${filters}` : ''}`;
       noResults.classList.toggle('hidden', matches.length > 0);
       grid.innerHTML = matches.length ? renderSkillGrid(matches) : '';
@@ -208,9 +216,19 @@ if (!slug) {
     trackSearch();
   });
 
-  document.getElementById('skills-category')?.addEventListener('change', e => {
-    activeCategory = (e.target as HTMLSelectElement).value;
+  function updateCategoryFilter() {
+    activeCategories = [...document.querySelectorAll<HTMLInputElement>('.skills-category-option:checked')].map(option => option.value);
+    document.getElementById('skills-category-label')!.textContent = activeCategories.length
+      ? `Categories (${activeCategories.length})`
+      : 'All categories';
     applyFilter();
+  }
+
+  document.getElementById('skills-category')?.addEventListener('change', updateCategoryFilter);
+
+  document.getElementById('skills-category-clear')?.addEventListener('click', () => {
+    document.querySelectorAll<HTMLInputElement>('.skills-category-option').forEach(option => { option.checked = false; });
+    updateCategoryFilter();
   });
 
   document.querySelectorAll<HTMLElement>('.skills-filter-btn').forEach(btn => {

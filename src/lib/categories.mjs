@@ -7,6 +7,13 @@ export function getSkillCategories(category) {
   return category ? [category] : [];
 }
 
+/** @param {string | string[] | null | undefined} category @param {string[]} selectedCategories */
+export function matchesSelectedCategories(category, selectedCategories) {
+  if (!selectedCategories.length) return true;
+  const skillCategories = getSkillCategories(category);
+  return selectedCategories.some(selectedCategory => skillCategories.includes(selectedCategory));
+}
+
 export const CATEGORIES = [
   {
     id: 'write-and-review',

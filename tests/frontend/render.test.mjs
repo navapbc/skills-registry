@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { escapeHtml, renderSkillCard, renderSkillDetail, renderPluginDetail, renderWhatsNewGroups, renderCategoryTiles, renderNewThisWeek, renderCategoryDetail } from '../../src/lib/render.mjs';
-import { CATEGORIES, getSkillCategories } from '../../src/lib/categories.mjs';
+import { CATEGORIES, getSkillCategories, matchesSelectedCategories } from '../../src/lib/categories.mjs';
 
 describe('getSkillCategories', () => {
   it('accepts multiple categories and legacy strings', () => {
@@ -8,6 +8,16 @@ describe('getSkillCategories', () => {
     expect(getSkillCategories('build-and-ship')).toEqual(['build-and-ship']);
     expect(getSkillCategories('')).toEqual([]);
     expect(getSkillCategories(undefined)).toEqual([]);
+  });
+});
+
+describe('matchesSelectedCategories', () => {
+  it('matches any selected category, including legacy strings', () => {
+    expect(matchesSelectedCategories(['build-and-ship', 'write-and-review'], ['write-and-review', 'team-automations'])).toBe(true);
+    expect(matchesSelectedCategories('build-and-ship', ['build-and-ship'])).toBe(true);
+    expect(matchesSelectedCategories(['build-and-ship'], ['write-and-review'])).toBe(false);
+    expect(matchesSelectedCategories(undefined, ['build-and-ship'])).toBe(false);
+    expect(matchesSelectedCategories(undefined, [])).toBe(true);
   });
 });
 
