@@ -11,7 +11,7 @@ export function getSkillCategories(category) {
 export function matchesSelectedCategories(category, selectedCategories) {
   if (!selectedCategories.length) return true;
   const skillCategories = getSkillCategories(category);
-  return selectedCategories.some(selectedCategory => skillCategories.includes(selectedCategory));
+  return selectedCategories.every(selectedCategory => skillCategories.includes(selectedCategory));
 }
 
 export const CATEGORIES = [

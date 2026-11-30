@@ -12,9 +12,12 @@ describe('getSkillCategories', () => {
 });
 
 describe('matchesSelectedCategories', () => {
-  it('matches any selected category, including legacy strings', () => {
-    expect(matchesSelectedCategories(['build-and-ship', 'write-and-review'], ['write-and-review', 'team-automations'])).toBe(true);
+  it('requires all selected categories, including for legacy strings', () => {
+    expect(matchesSelectedCategories(['build-and-ship', 'write-and-review', 'engineering'], ['engineering', 'write-and-review'])).toBe(true);
+    expect(matchesSelectedCategories(['build-and-ship', 'write-and-review'], ['write-and-review', 'team-automations'])).toBe(false);
+    expect(matchesSelectedCategories(['build-and-ship', 'write-and-review'], ['build-and-ship', 'write-and-review', 'engineering'])).toBe(false);
     expect(matchesSelectedCategories('build-and-ship', ['build-and-ship'])).toBe(true);
+    expect(matchesSelectedCategories('build-and-ship', ['build-and-ship', 'write-and-review'])).toBe(false);
     expect(matchesSelectedCategories(['build-and-ship'], ['write-and-review'])).toBe(false);
     expect(matchesSelectedCategories(undefined, ['build-and-ship'])).toBe(false);
     expect(matchesSelectedCategories(undefined, [])).toBe(true);
