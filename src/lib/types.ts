@@ -44,4 +44,5 @@ export interface SearchItem {
   url: string;
   meta: string;
   keywords: string;
+  skill?: Skill;
 }

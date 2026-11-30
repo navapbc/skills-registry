@@ -147,7 +147,7 @@ import Tooltip from '../components/Tooltip.astro';
 <script>
 import { fetchApi } from '../lib/api.mjs';
 import { track, debounce } from '../lib/usage.mjs';
-import { renderSkillCard, escapeHtml, renderNewThisWeek, renderSkillGrid } from '../lib/render.mjs';
+import { renderSkillCard, escapeHtml, renderNewThisWeek, renderSkillGrid, renderSearchGrid } from '../lib/render.mjs';
 import { CATEGORIES, matchesSelectedCategories } from '../lib/categories.mjs';
 import { getFavorites, initFavoriteButtons, initFromUser, removeFavorite } from '../lib/favorites.mjs';
 import type { Skill, Plugin, SearchItem } from '../lib/types';
@@ -207,12 +207,6 @@ const searchResults = document.getElementById('search-results')!;
 const resultsList = document.getElementById('results-list')!;
 const searchSummary = document.getElementById('search-summary')!;
 const noResults = document.getElementById('no-results')!;
-
-const TYPE_STYLES: Record<string, string> = {
-  plugin: 'bg-plum-50 text-plum-700',
-  skill:  'bg-gray-100 text-gray-600',
-  agent:  'bg-blue-50 text-blue-700',
-};
 
 let searchIndex: SearchItem[] = [];
 let catalogSkills: Skill[] = [];
@@ -322,14 +316,16 @@ Promise.all([
       url: `/skills/${s.slug}`,
       meta: s.plugin,
       keywords: [s.plugin, ...(s.compatibility || [])].join(' '),
+      skill: s,
     })),
     ...allAgents.map((s): SearchItem => ({
       type: 'agent',
       name: s.name,
       description: s.description || '',
-      url: `/skills/${s.slug}`,
+      url: `/agents/${s.slug}`,
       meta: s.plugin,
       keywords: [s.plugin, ...(s.compatibility || [])].join(' '),
+      skill: s,
     })),
   ];
 
@@ -425,16 +421,10 @@ function renderResults(query: string) {
   searchSummary.textContent = `${matches.length} result${matches.length !== 1 ? 's' : ''} for "${query}"`;
   noResults.classList.toggle('hidden', matches.length > 0);
 
-  resultsList.innerHTML = matches.map(item => `
-    <a href="${escapeHtml(item.url)}" class="flex items-start gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg hover:border-plum-300 hover:shadow-sm no-underline transition-all group">
-      <span class="mt-0.5 px-1.5 py-0.5 text-xs font-medium rounded flex-shrink-0 ${TYPE_STYLES[item.type] || 'bg-gray-100 text-gray-600'}">${escapeHtml(item.type)}</span>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold text-gray-900 m-0 group-hover:text-plum-700 transition-colors">${escapeHtml(item.name)}</p>
-        ${item.description ? `<p class="text-xs text-gray-500 m-0 mt-0.5 truncate">${escapeHtml(item.description)}</p>` : ''}
-      </div>
-      <span class="ml-auto text-xs text-gray-600 flex-shrink-0 mt-0.5">${escapeHtml(item.meta)}</span>
-    </a>
-  `).join('');
+  resultsList.innerHTML = matches.length ? renderSearchGrid(matches) : '';
+  initGithubLinks();
+  initFavoriteButtons();
+  initFavoriteRefresh();
 
   return matches.length;
 }

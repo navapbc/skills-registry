@@ -159,6 +159,18 @@ export function renderSkillGrid(skills, showPlugin = true) {
   </div>`;
 }
 
+export function renderSearchGrid(items) {
+  return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    ${items.map(item => item.skill
+      ? `<div class="h-full">${renderSkillCard(item.skill)}</div>`
+      : `<a href="${escapeHtml(item.url)}" class="h-full flex flex-col gap-3 p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md hover:border-gray-300 no-underline text-gray-900">
+          <div class="flex items-start justify-between gap-2"><span class="font-semibold text-sm text-gray-900">${escapeHtml(item.name)}</span><span class="px-1.5 py-0.5 text-xs font-medium bg-plum-50 text-plum-700 rounded">Plugin</span></div>
+          <p class="text-xs text-gray-500 leading-relaxed m-0 flex-1">${escapeHtml(item.description || '')}</p>
+          <span class="text-xs text-gray-400">${escapeHtml(item.meta)}</span>
+        </a>`).join('')}
+  </div>`;
+}
+
 export function renderFavoriteButton(slug, isFav = false) {
   return `<button
     class="favorite-btn inline-flex items-center gap-1.5 px-3 py-2 text-sm border rounded-lg transition-colors ${isFav ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-gray-200 text-gray-600 hover:border-amber-300 hover:text-amber-600'}"

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { escapeHtml, renderSkillCard, renderSkillDetail, renderPluginDetail, renderWhatsNewGroups, renderCategoryTiles, renderNewThisWeek, renderCategoryDetail } from '../../src/lib/render.mjs';
+import { escapeHtml, renderSkillCard, renderSkillDetail, renderPluginDetail, renderWhatsNewGroups, renderCategoryTiles, renderNewThisWeek, renderCategoryDetail, renderSearchGrid } from '../../src/lib/render.mjs';
 import { CATEGORIES, getSkillCategories, matchesSelectedCategories } from '../../src/lib/categories.mjs';
 
 describe('getSkillCategories', () => {
@@ -153,6 +153,23 @@ describe('renderSkillCard', () => {
     // Falls back to the author's initial-letter avatar and name.
     expect(html).toContain('Michelle Thong');
     expect(html).toContain('>M</span>');
+  });
+});
+
+describe('renderSearchGrid', () => {
+  it('uses standard skill cards and includes plugin and agent results', () => {
+    const agent = { ...baseSkill, slug: 'test-agent', name: 'Test Agent', type: 'agent' };
+    const html = renderSearchGrid([
+      { type: 'skill', skill: baseSkill },
+      { type: 'agent', skill: agent },
+      { type: 'plugin', name: 'Plugin <test>', description: 'Plugin description', url: '/plugins/test', meta: '2 skills' },
+    ]);
+    expect(html).toContain('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3');
+    expect(html).toContain('href="/skills/test-skill"');
+    expect(html).toContain('href="/agents/test-agent"');
+    expect(html).toContain('fav-btn');
+    expect(html).toContain('href="/plugins/test"');
+    expect(html).toContain('Plugin &lt;test&gt;');
   });
 });
 
