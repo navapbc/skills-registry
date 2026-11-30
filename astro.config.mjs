@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { readFileSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { persistLocalRegistry, resolveLocalApiRequest, rewriteLocalSkillsDetailUrl } from './src/lib/local-skills-api.mjs';
+import { persistLocalRegistry, resolveLocalApiRequest, rewriteLocalSkillsDetailUrl, rewriteLocalCategoryDetailUrl } from './src/lib/local-skills-api.mjs';
 
 function readRequestBody(req) {
   return new Promise((resolve, reject) => {
@@ -43,7 +43,7 @@ function localSkillsApi() {
 
       server.middlewares.use(async (req, res, next) => {
         try {
-          const rewrittenUrl = rewriteLocalSkillsDetailUrl(req.url ?? '/');
+          const rewrittenUrl = rewriteLocalSkillsDetailUrl(req.url ?? '/') ?? rewriteLocalCategoryDetailUrl(req.url ?? '/');
           if (rewrittenUrl) {
             req.url = rewrittenUrl;
             return next();

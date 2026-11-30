@@ -12,6 +12,12 @@ export function rewriteLocalSkillsDetailUrl(requestUrl) {
   return `/skills${url.search}`;
 }
 
+export function rewriteLocalCategoryDetailUrl(requestUrl) {
+  const url = new URL(requestUrl, 'http://localhost');
+  if (!/^\/category\/[^/]+\/?$/.test(url.pathname)) return null;
+  return `/category${url.search}`;
+}
+
 function localPlugins(skills) {
   const plugins = new Map();
   for (const skill of skills.filter(isReadableSkill)) {

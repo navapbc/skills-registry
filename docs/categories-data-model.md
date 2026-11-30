@@ -14,8 +14,8 @@ How the hub decides which skills belong to a category.
 
 ## In plain terms (no code)
 
-There are **five categories** on the hub — Personal Productivity, Research &
-Analyze, Write & Review, Team Automations, Build & Ship.
+The hub categories are Personal Productivity, Research & Analyze, Write & Review,
+Team Automations, Build & Ship, and Engineering.
 
 **Which category is a skill in?**
 Each skill can carry multiple category IDs in its `category` field. A skill shows

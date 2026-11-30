@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { persistLocalRegistry, resolveLocalApiRequest, rewriteLocalSkillsDetailUrl } from '../src/lib/local-skills-api.mjs';
+import { persistLocalRegistry, resolveLocalApiRequest, rewriteLocalSkillsDetailUrl, rewriteLocalCategoryDetailUrl } from '../src/lib/local-skills-api.mjs';
 
 const skills = [
   { slug: 'public-skill', type: 'skill', plugin: 'alpha', status: 'approved', visibility: 'public' },
@@ -16,6 +16,13 @@ describe('local skills API', () => {
     expect(rewriteLocalSkillsDetailUrl('/skills/init')).toBe('/skills');
     expect(rewriteLocalSkillsDetailUrl('/skills/init?from=search')).toBe('/skills?from=search');
     expect(rewriteLocalSkillsDetailUrl('/skills')).toBeNull();
+  });
+
+  it('rewrites local category detail URLs without changing unrelated routes', () => {
+    expect(rewriteLocalCategoryDetailUrl('/category/research-and-analyze')).toBe('/category');
+    expect(rewriteLocalCategoryDetailUrl('/category/engineering?source=home')).toBe('/category?source=home');
+    expect(rewriteLocalCategoryDetailUrl('/category')).toBeNull();
+    expect(rewriteLocalCategoryDetailUrl('/skills/init')).toBeNull();
   });
 
   it('returns readable skills with the API list filters', () => {
