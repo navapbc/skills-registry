@@ -222,6 +222,7 @@ let orgWideOnly = false;
 const marketplaceFilter = document.getElementById('marketplace-filter') as HTMLDetailsElement;
 document.getElementById('marketplace-category-options')!.innerHTML = CATEGORIES
   .filter(category => category.browsable)
+  .sort((first, second) => first.label.localeCompare(second.label))
   .map(category => `<label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" class="marketplace-category-option" value="${escapeHtml(category.id)}" /> <span>${escapeHtml(category.label)}</span></label>`)
   .join('');
 
