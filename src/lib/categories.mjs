@@ -72,6 +72,20 @@ export const CATEGORIES = [
     textColor: '#92400e',
   },
   {
+    id: 'engineering',
+    label: 'Engineering',
+    subtitle: 'Build and maintain software',
+    hero_description:
+      'Skills for software development, testing, infrastructure, deployment, and technical planning.',
+    accent_color: '#0E7490',
+    icon: 'code',
+    browsable: true,
+    contribution_prompt:
+      'Have an idea for an Engineering skill? Code review, testing, deployment, and infrastructure workflows are all good candidates.',
+    borderColor: '#67e8f9',
+    textColor: '#0e7490',
+  },
+  {
     id: 'team-automations',
     label: 'Team Automations',
     subtitle: 'Recurring team processes, automated',

@@ -8,6 +8,7 @@ export const SKILL_CATEGORIES = [
   { id: 'write-and-review', label: 'Write & Review' },
   { id: 'team-automations', label: 'Team Automations' },
   { id: 'build-and-ship', label: 'Build & Ship' },
+  { id: 'engineering', label: 'Engineering' },
 ];
 
 export const COMPAT_OPTIONS = ['claude-code', 'claude-chat', 'claude-cowork', 'cursor', 'github-copilot'];

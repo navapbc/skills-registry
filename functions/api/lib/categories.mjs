@@ -1,6 +1,6 @@
 // Category definitions for the API layer.
 //
-// This duplicates the id/label/metadata of the 5 hub categories that also live
+// This duplicates the id/label/metadata of the hub categories that also live
 // in the frontend config (src/lib/categories.mjs). The two are kept in sync by
 // a parity test (tests/categories-parity.test.mjs) because the API Lambda zip
 // only bundles functions/api/ — the frontend module cannot be imported here at
@@ -56,6 +56,16 @@ export const CATEGORIES = [
     hero_description:
       'Developer tools. Requires Claude Code. Dev tooling, CI/CD, API integrations, and program-specific skill bundles for engineering teams.',
     accent_color: '#378ADD',
+    icon: 'code',
+    browsable: true,
+  },
+  {
+    id: 'engineering',
+    label: 'Engineering',
+    subtitle: 'Build and maintain software',
+    hero_description:
+      'Skills for software development, testing, infrastructure, deployment, and technical planning.',
+    accent_color: '#0E7490',
     icon: 'code',
     browsable: true,
   },
