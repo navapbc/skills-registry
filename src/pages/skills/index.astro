@@ -224,7 +224,19 @@ if (!slug) {
     applyFilter();
   }
 
-  document.getElementById('skills-category')?.addEventListener('change', updateCategoryFilter);
+  const categoryDropdown = document.getElementById('skills-category') as HTMLDetailsElement;
+  categoryDropdown.addEventListener('change', updateCategoryFilter);
+
+  document.addEventListener('click', event => {
+    if (!categoryDropdown.contains(event.target as Node)) categoryDropdown.open = false;
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && categoryDropdown.open) {
+      categoryDropdown.open = false;
+      categoryDropdown.querySelector('summary')?.focus();
+    }
+  });
 
   document.getElementById('skills-category-clear')?.addEventListener('click', () => {
     document.querySelectorAll<HTMLInputElement>('.skills-category-option').forEach(option => { option.checked = false; });
