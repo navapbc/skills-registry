@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { globSync } from 'fs';
+import { existsSync, readFileSync } from 'fs';
 import { execSync } from 'child_process';
 
 /**
@@ -13,7 +12,7 @@ describe('fetchApi call sites', () => {
   const files = execSync(
     "git ls-files 'src/**/*.astro' 'src/**/*.mjs' 'src/**/*.ts'",
     { encoding: 'utf8' },
-  ).split('\n').filter(Boolean);
+  ).split('\n').filter(file => file && existsSync(file));
 
   it('never pass a path that already starts with /api', () => {
     const offenders = [];

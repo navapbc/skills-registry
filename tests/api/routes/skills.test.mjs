@@ -73,6 +73,24 @@ describe('GET /api/skills', () => {
     expect(body.skills[0].slug).toBe('test-skill');
   });
 
+  it('returns categories from API records without changing legacy values', async () => {
+    mockSend
+      .mockResolvedValueOnce({ Item: USER_RECORD })
+      .mockResolvedValueOnce({
+        Items: [
+          { slug: 'multi', status: 'approved', visibility: 'public', category: ['engineering', 'build-and-ship'] },
+          { slug: 'legacy', status: 'approved', visibility: 'public', category: 'engineering' },
+        ],
+      });
+
+    const res = await app.request('/api/skills', { headers: { Cookie: makeSessionCookie() } });
+    expect(res.status).toBe(200);
+    expect((await res.json()).skills.map(skill => skill.category)).toEqual([
+      ['engineering', 'build-and-ship'],
+      'engineering',
+    ]);
+  });
+
   it('filters out hidden skills from regular users', async () => {
     mockSend
       .mockResolvedValueOnce({ Item: USER_RECORD })
@@ -116,6 +134,29 @@ describe('GET /api/skills', () => {
 });
 
 describe('POST /api/skills', () => {
+  it('persists engineering alongside other categories on creation', async () => {
+    mockSend
+      .mockResolvedValueOnce({ Item: USER_RECORD })
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({});
+
+    const res = await app.request('/api/skills', {
+      method: 'POST',
+      headers: { Cookie: makeSessionCookie(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug: 'new-skill', name: 'New Skill', description: 'A new skill',
+        plugin: 'my-plugin', repo: 'navapbc/my-plugin', path: 'skills/new-skill/SKILL.md',
+        author: 'user@navapbc.com', compatibility: ['claude-code'], type: 'skill',
+        category: ['engineering', 'build-and-ship'],
+      }),
+    });
+
+    expect(res.status).toBe(201);
+    expect((await res.json()).category).toEqual(['engineering', 'build-and-ship']);
+    const put = mockSend.mock.calls.find(([command]) => command.type === 'Put' && command.params.Item.slug === 'new-skill');
+    expect(put[0].params.Item.category).toEqual(['engineering', 'build-and-ship']);
+  });
+
   it('creates skill with status=pending for regular user', async () => {
     mockSend
       .mockResolvedValueOnce({ Item: USER_RECORD })
@@ -184,10 +225,12 @@ describe('PUT /api/skills/:slug', () => {
     const response = await app.request('/api/skills/other-skill', {
       method: 'PUT',
       headers: { Cookie: makeSessionCookie('maintain@navapbc.com'), 'Content-Type': 'application/json' },
-      body: JSON.stringify({ category: ['build-and-ship', 'write-and-review'] }),
+      body: JSON.stringify({ category: ['engineering', 'write-and-review'] }),
     });
     expect(response.status).toBe(200);
-    expect((await response.json()).category).toEqual(['build-and-ship', 'write-and-review']);
+    expect((await response.json()).category).toEqual(['engineering', 'write-and-review']);
+    const put = mockSend.mock.calls.find(([command]) => command.type === 'Put' && command.params.Item.slug === 'other-skill');
+    expect(put[0].params.Item.category).toEqual(['engineering', 'write-and-review']);
 
     mockSend.mockReset();
     mockSend
@@ -199,6 +242,22 @@ describe('PUT /api/skills/:slug', () => {
       body: JSON.stringify({ category: [42] }),
     });
     expect(invalid.status).toBe(400);
+  });
+
+  it('normalizes a legacy category string when updating a skill', async () => {
+    mockSend
+      .mockResolvedValueOnce({ Item: MAINTAIN_RECORD })
+      .mockResolvedValueOnce({ Item: { slug: 'other-skill', created_by: 'other', status: 'approved' } })
+      .mockResolvedValueOnce({})
+      .mockResolvedValueOnce({});
+
+    const res = await app.request('/api/skills/other-skill', {
+      method: 'PUT',
+      headers: { Cookie: makeSessionCookie('maintain@navapbc.com'), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category: 'engineering' }),
+    });
+    expect(res.status).toBe(200);
+    expect((await res.json()).category).toEqual(['engineering']);
   });
 
   it('allows maintain to edit another user skill', async () => {
