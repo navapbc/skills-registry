@@ -36,8 +36,8 @@ prerequisite. Updating a category through the API converts a legacy string to an
 array. API validation checks the value shape but does not restrict IDs to the
 current catalog.
 
-Category assignment is editable on the skill edit and submission forms and in
-the admin Org-wide tab. The latter covers only `source: enterprise` records.
+Category assignment is available on the submission form and editable in the
+admin Org-wide tab. The latter covers only `source: enterprise` records.
 `scripts/sync-ddb.mjs` leaves category untouched, including under `--force`.
 The category list in SKILL.md frontmatter is not imported. There is no automatic
 classifier.
