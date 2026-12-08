@@ -14,6 +14,13 @@ export function matchesSelectedCategories(category, selectedCategories) {
   return selectedCategories.every(selectedCategory => skillCategories.includes(selectedCategory));
 }
 
+/** @param {string | undefined} source @param {'org-wide' | 'claude-code' | null} selectedSource */
+export function matchesSkillSource(source, selectedSource) {
+  if (selectedSource === 'org-wide') return source === 'enterprise';
+  if (selectedSource === 'claude-code') return source !== 'enterprise';
+  return true;
+}
+
 export const CATEGORIES = [
   {
     id: 'write-and-review',

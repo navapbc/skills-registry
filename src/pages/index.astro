@@ -34,6 +34,7 @@ import Tooltip from '../components/Tooltip.astro';
           </fieldset>
           <div class="border-t border-gray-200 mt-3 pt-3">
             <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" id="marketplace-org-wide" /> <span>Org-wide</span></label>
+            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer mt-2"><input type="checkbox" id="marketplace-claude-code" /> <span>Claude Code</span></label>
           </div>
           <button type="button" id="marketplace-filter-clear" class="mt-3 text-xs text-plum-600 hover:text-plum-700">Clear filters</button>
         </div>
@@ -148,7 +149,7 @@ import Tooltip from '../components/Tooltip.astro';
 import { fetchApi } from '../lib/api.mjs';
 import { track, debounce } from '../lib/usage.mjs';
 import { renderSkillCard, escapeHtml, renderNewThisWeek, renderSkillGrid, renderSearchGrid } from '../lib/render.mjs';
-import { CATEGORIES, matchesSelectedCategories } from '../lib/categories.mjs';
+import { CATEGORIES, matchesSelectedCategories, matchesSkillSource } from '../lib/categories.mjs';
 import { getFavorites, initFavoriteButtons, initFromUser, removeFavorite } from '../lib/favorites.mjs';
 import type { Skill, Plugin, SearchItem } from '../lib/types';
 
@@ -211,9 +212,11 @@ const noResults = document.getElementById('no-results')!;
 let searchIndex: SearchItem[] = [];
 let catalogSkills: Skill[] = [];
 let selectedCategories: string[] = [];
-let orgWideOnly = false;
+let selectedSource: 'org-wide' | 'claude-code' | null = null;
 
 const marketplaceFilter = document.getElementById('marketplace-filter') as HTMLDetailsElement;
+const orgWideOption = document.getElementById('marketplace-org-wide') as HTMLInputElement;
+const claudeCodeOption = document.getElementById('marketplace-claude-code') as HTMLInputElement;
 document.getElementById('marketplace-category-options')!.innerHTML = CATEGORIES
   .filter(category => category.browsable)
   .sort((first, second) => first.label.localeCompare(second.label))
@@ -222,13 +225,17 @@ document.getElementById('marketplace-category-options')!.innerHTML = CATEGORIES
 
 function updateMarketplaceFilter() {
   selectedCategories = [...document.querySelectorAll<HTMLInputElement>('.marketplace-category-option:checked')].map(option => option.value);
-  orgWideOnly = (document.getElementById('marketplace-org-wide') as HTMLInputElement).checked;
-  const count = selectedCategories.length + Number(orgWideOnly);
-      document.getElementById('marketplace-filter-label')!.textContent = count ? `Filters (${count})` : 'Filter by category';
+  selectedSource = orgWideOption.checked ? 'org-wide' : claudeCodeOption.checked ? 'claude-code' : null;
+  const count = selectedCategories.length + Number(selectedSource !== null);
+  document.getElementById('marketplace-filter-label')!.textContent = count ? `Filters (${count})` : 'Filter by category';
   lastHomeCount = renderResults((globalSearch as HTMLInputElement).value);
 }
 
-marketplaceFilter.addEventListener('change', updateMarketplaceFilter);
+marketplaceFilter.addEventListener('change', event => {
+  if (event.target === orgWideOption && orgWideOption.checked) claudeCodeOption.checked = false;
+  if (event.target === claudeCodeOption && claudeCodeOption.checked) orgWideOption.checked = false;
+  updateMarketplaceFilter();
+});
 document.getElementById('marketplace-filter-clear')!.addEventListener('click', () => {
   marketplaceFilter.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(option => { option.checked = false; });
   updateMarketplaceFilter();
@@ -329,7 +336,7 @@ Promise.all([
     })),
   ];
 
-  if (selectedCategories.length || orgWideOnly || (globalSearch as HTMLInputElement).value.trim()) {
+  if (selectedCategories.length || selectedSource || (globalSearch as HTMLInputElement).value.trim()) {
     lastHomeCount = renderResults((globalSearch as HTMLInputElement).value);
   }
 
@@ -382,7 +389,7 @@ function initFavoriteRefresh() {
 // Search
 function renderResults(query: string) {
   const q = query.toLowerCase().trim();
-  if (!q && !selectedCategories.length && !orgWideOnly) {
+  if (!q && !selectedCategories.length && !selectedSource) {
     browseView.classList.remove('hidden');
     searchResults.classList.add('hidden');
     return 0;
@@ -390,9 +397,9 @@ function renderResults(query: string) {
   browseView.classList.add('hidden');
   searchResults.classList.remove('hidden');
 
-  if (selectedCategories.length || orgWideOnly) {
+  if (selectedCategories.length || selectedSource) {
     const matches = catalogSkills.filter(skill =>
-      (!orgWideOnly || skill.source === 'enterprise') &&
+      matchesSkillSource(skill.source, selectedSource) &&
       matchesSelectedCategories(skill.category, selectedCategories) &&
       (!q || skill.name?.toLowerCase().includes(q) ||
         skill.description?.toLowerCase().includes(q) ||
@@ -400,7 +407,7 @@ function renderResults(query: string) {
         (skill.tags ?? []).some(tag => tag.toLowerCase().includes(q)))
     );
     const labels = CATEGORIES.filter(category => selectedCategories.includes(category.id)).map(category => category.label);
-    if (orgWideOnly) labels.push('Org-wide');
+    if (selectedSource) labels.push(selectedSource === 'org-wide' ? 'Org-wide' : 'Claude Code');
     if (query.trim()) labels.push(`"${query.trim()}"`);
     searchSummary.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'} for ${labels.join(' · ')}`;
     noResults.classList.toggle('hidden', matches.length > 0);

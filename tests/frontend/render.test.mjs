@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { escapeHtml, renderSkillCard, renderSkillDetail, renderPluginDetail, renderWhatsNewGroups, renderCategoryTiles, renderNewThisWeek, renderCategoryDetail, renderSearchGrid } from '../../src/lib/render.mjs';
-import { CATEGORIES, getSkillCategories, matchesSelectedCategories } from '../../src/lib/categories.mjs';
+import { CATEGORIES, getSkillCategories, matchesSelectedCategories, matchesSkillSource } from '../../src/lib/categories.mjs';
 
 describe('getSkillCategories', () => {
   it('accepts multiple categories and legacy strings', () => {
@@ -21,6 +21,16 @@ describe('matchesSelectedCategories', () => {
     expect(matchesSelectedCategories(['build-and-ship'], ['write-and-review'])).toBe(false);
     expect(matchesSelectedCategories(undefined, ['build-and-ship'])).toBe(false);
     expect(matchesSelectedCategories(undefined, [])).toBe(true);
+  });
+});
+
+describe('matchesSkillSource', () => {
+  it('filters enterprise and Claude Code skills, while leaving all sources visible by default', () => {
+    expect(matchesSkillSource('enterprise', 'org-wide')).toBe(true);
+    expect(matchesSkillSource('github', 'org-wide')).toBe(false);
+    expect(matchesSkillSource('enterprise', 'claude-code')).toBe(false);
+    expect(matchesSkillSource('github', 'claude-code')).toBe(true);
+    expect(matchesSkillSource(undefined, null)).toBe(true);
   });
 });
 
@@ -170,6 +180,8 @@ describe('renderSearchGrid', () => {
     expect(html).toContain('grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3');
     expect(html).toContain('href="/skills/test-skill"');
     expect(html).toContain('href="/agents/test-agent"');
+    expect(html).toContain('>skill</span>');
+    expect(html).toContain('>agent</span>');
     expect(html).toContain('fav-btn');
     expect(html).toContain('href="/plugins/test"');
     expect(html).toContain('Plugin &lt;test&gt;');

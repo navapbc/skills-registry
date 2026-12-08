@@ -75,7 +75,7 @@ function submitterEmail(skill) {
   return skill.author && skill.author.includes('@') ? skill.author : null;
 }
 
-export function renderSkillCard(skill, showPlugin = true) {
+export function renderSkillCard(skill, showPlugin = true, showType = false) {
   const committer = skill.committer;
   const displayName = authorDisplayName(skill);
   // Frontmatter identity has no GitHub profile — only link out for committer-sourced attribution.
@@ -95,6 +95,9 @@ export function renderSkillCard(skill, showPlugin = true) {
   const agentBadge = skill.type === 'agent'
     ? `<span class="px-1.5 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 rounded">agent</span>`
     : '';
+  const typeBadge = showType
+    ? `<span class="px-1.5 py-0.5 text-xs font-medium rounded ${skill.type === 'agent' ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-600'}">${escapeHtml(skill.type)}</span>`
+    : agentBadge;
   const sensitiveBadge = skill.sensitive_data
     ? `<span class="px-1.5 py-0.5 text-xs font-medium bg-amber-50 text-amber-700 rounded" title="Contains sensitive data">⚠</span>`
     : '';
@@ -136,7 +139,7 @@ export function renderSkillCard(skill, showPlugin = true) {
   >
     <div class="flex items-start justify-between gap-2 flex-wrap pr-5">
       <span class="font-semibold text-sm text-gray-900">${escapeHtml(skill.name)}</span>
-      <div class="flex items-center gap-1 flex-wrap">${pluginBadge}${agentBadge}${sensitiveBadge}${anthropicBadge}${orgWideBadge}</div>
+      <div class="flex items-center gap-1 flex-wrap">${pluginBadge}${typeBadge}${sensitiveBadge}${anthropicBadge}${orgWideBadge}</div>
     </div>
     <p class="text-xs text-gray-500 leading-relaxed m-0 flex-1">${escapeHtml(preview)}</p>
     ${tags}
@@ -162,7 +165,7 @@ export function renderSkillGrid(skills, showPlugin = true) {
 export function renderSearchGrid(items) {
   return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
     ${items.map(item => item.skill
-      ? `<div class="h-full">${renderSkillCard(item.skill)}</div>`
+      ? `<div class="h-full">${renderSkillCard(item.skill, true, true)}</div>`
       : `<a href="${escapeHtml(item.url)}" class="h-full flex flex-col gap-3 p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md hover:border-gray-300 no-underline text-gray-900">
           <div class="flex items-start justify-between gap-2"><span class="font-semibold text-sm text-gray-900">${escapeHtml(item.name)}</span><span class="px-1.5 py-0.5 text-xs font-medium bg-plum-50 text-plum-700 rounded">Plugin</span></div>
           <p class="text-xs text-gray-500 leading-relaxed m-0 flex-1">${escapeHtml(item.description || '')}</p>
