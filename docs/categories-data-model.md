@@ -14,40 +14,36 @@ How the hub decides which skills belong to a category.
 
 ## In plain terms (no code)
 
-There are **five categories** on the hub — Personal Productivity, Research &
-Analyze, Write & Review, Team Automations, Build & Ship.
+The hub categories are Personal Productivity, Research & Analyze, Write & Review,
+Team Automations, Build & Ship, and Engineering.
 
 **Which category is a skill in?**
-Each skill can carry a "category" label on itself (set by whoever wrote the
-skill, in the skill's own file). A skill shows up under a category when its own
-label matches that category — nothing else. If a skill has no label, it simply
-doesn't appear under any category (it's still findable by search and in the main
-skills list). Today, only the ~14 org-wide ("Org-wide") skills have a label;
-community-contributed skills mostly don't yet, so categories look sparse for now.
-Filling those in later is a separate cleanup task.
+Each skill can carry multiple category IDs in its `category` field. A skill shows
+up under each category it belongs to. Skills with no category remain findable by
+search and in the main skills list. Categories are Hub-managed metadata; the
+GitHub sync does not assign or overwrite them.
 
 ---
 
 ## Technical model (for engineers)
 
 Skills and agents live in the **`skills-registry-skills-{env}` DynamoDB table**
-(partition key `slug`). Category membership is the `category` **string attribute
-on the skill item**:
+(partition key `slug`). Category membership is a **list of category ID strings**
+on the `category` attribute of the skill item. New submissions and edits write
+arrays; legacy records may still hold a single string or omit the field. The
+frontend normalizes those values on read, so migrating existing records is not a
+prerequisite. Updating a category through the API converts a legacy string to an
+array. API validation checks the value shape but does not restrict IDs to the
+current catalog.
 
-- Set from SKILL.md frontmatter `category:` at parse time
-  (`src/lib/parse-skill.mjs` → `record.category = meta.category ?? ''`), so it
-  defaults to `''` when the author omits it.
-- Written to DynamoDB by the sync scripts (`scripts/sync-ddb.mjs`,
-  `scripts/sync-registry-v2.mjs`).
-- Also editable via the admin "All content" dropdown
-  (`src/scripts/admin/all-content.mjs` → `PUT /api/skills/:slug`), but for
-  GitHub-synced skills that DB write is **overwritten on the next
-  `sync-registry-v2 --force`**, since sync re-derives `category` from
-  frontmatter. Frontmatter is the durable source of truth.
+Category assignment is available on the submission form and editable in the
+admin Org-wide tab. The latter covers only `source: enterprise` records.
+`scripts/sync-ddb.mjs` leaves category untouched, including under `--force`.
+The category list in SKILL.md frontmatter is not imported. There is no automatic
+classifier.
 
-Membership is computed at render time as `s.category === cat.id` — see
-`renderCategoryTiles`, `renderCategoryDetail`, and the skill-card badge in
-`src/lib/render.mjs`. There is no automatic/keyword classifier.
+The All Skills filter, category tiles and detail pages use membership in the
+normalized array. A skill assigned to multiple categories counts in each one.
 
 Category metadata (id, label, subtitle, hero description, accent color, icon,
 `browsable`) is defined statically in `src/lib/categories.mjs`, duplicated into

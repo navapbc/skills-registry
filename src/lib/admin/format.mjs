@@ -1,4 +1,5 @@
 import { escapeHtml } from '../render.mjs';
+import { getSkillCategories } from '../categories.mjs';
 
 export const SKILL_CATEGORIES = [
   { id: '', label: '— none —' },
@@ -7,18 +8,24 @@ export const SKILL_CATEGORIES = [
   { id: 'write-and-review', label: 'Write & Review' },
   { id: 'team-automations', label: 'Team Automations' },
   { id: 'build-and-ship', label: 'Build & Ship' },
+  { id: 'engineering', label: 'Engineering' },
 ];
 
 export const COMPAT_OPTIONS = ['claude-code', 'claude-chat', 'claude-cowork', 'cursor', 'github-copilot'];
 
 export function catLabel(cat) {
-  const id = Array.isArray(cat) ? (cat[0] ?? '') : (cat ?? '');
-  return (SKILL_CATEGORIES.find(c => c.id === id)?.label ?? id) || '—';
+  const ids = getSkillCategories(cat);
+  if (!ids.length) return SKILL_CATEGORIES[0].label;
+  return ids.map(id => SKILL_CATEGORIES.find(category => category.id === id)?.label ?? id).join(', ');
 }
 
-export function catSelectOptions(currentCat) {
-  const id = Array.isArray(currentCat) ? (currentCat[0] ?? '') : (currentCat ?? '');
-  return SKILL_CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}" ${id === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
+export function catSelectOptions(currentCat, { multiple = false } = {}) {
+  const ids = getSkillCategories(currentCat);
+  const options = multiple ? SKILL_CATEGORIES.filter(category => category.id) : SKILL_CATEGORIES;
+  const unknown = ids.filter(id => !SKILL_CATEGORIES.some(category => category.id === id));
+  return [...options, ...unknown.map(id => ({ id, label: id }))]
+    .map(category => `<option value="${escapeHtml(category.id)}" ${ids.includes(category.id) || (!multiple && !ids.length && !category.id) ? 'selected' : ''}>${escapeHtml(category.label)}</option>`)
+    .join('');
 }
 
 export function tagChips(tags) {

@@ -11,17 +11,42 @@ import Tooltip from '../components/Tooltip.astro';
     <p class="text-sm text-gray-500 mt-1 m-0">Browse, install, and share reusable AI skills across Nava</p>
   </div>
 
+  <!-- Search -->
+  <div class="mb-8">
+    <div class="flex flex-wrap items-start gap-3">
+      <div class="relative flex-1 min-w-48">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="global-search"
+          placeholder="Search skills, agents, and plugins..."
+          autocomplete="off"
+          aria-label="Search skills, agents, and plugins"
+          class="w-full pl-9 pr-4 py-2.5 text-sm border border-gray-200 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-plum-300 focus:border-plum-400 placeholder:text-gray-600"
+        />
+      </div>
+      <details id="marketplace-filter" class="relative">
+          <summary class="cursor-pointer text-sm border border-gray-200 rounded-lg bg-white px-3 py-2.5 text-gray-700 focus:outline-none focus:ring-2 focus:ring-plum-300"><span id="marketplace-filter-label">Filter by category</span></summary>
+        <div class="absolute right-0 z-20 mt-1 w-56 max-w-[90vw] bg-white border border-gray-200 rounded shadow-lg p-3">
+          <fieldset class="border-0 p-0 m-0">
+            <legend class="text-xs font-medium text-gray-600 mb-2">Categories</legend>
+            <div id="marketplace-category-options" class="space-y-2"></div>
+          </fieldset>
+          <div class="border-t border-gray-200 mt-3 pt-3">
+            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" id="marketplace-org-wide" /> <span>Org-wide</span></label>
+            <label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer mt-2"><input type="checkbox" id="marketplace-claude-code" /> <span>Claude Code</span></label>
+          </div>
+          <button type="button" id="marketplace-filter-clear" class="mt-3 text-xs text-plum-600 hover:text-plum-700">Clear filters</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
   <!-- Favorites — shown only if user has favorites (populated by client script) -->
   <div id="favorites-section" class="hidden mb-6">
     <h2 class="text-base font-semibold text-gray-700 m-0 mb-3">Your Favorites</h2>
     <div id="favorites-grid"></div>
   </div>
-
-  <!-- Categories — tiles populated by client script after skills are fetched -->
-  <div class="mb-3">
-    <h2 class="text-base font-semibold text-gray-700 m-0">Categories</h2>
-  </div>
-  <div id="category-grid"></div>
 
   <!-- New this week strip — populated by client script after skills are fetched -->
   <div id="new-this-week-heading" class="mt-8 mb-3">
@@ -40,34 +65,6 @@ import Tooltip from '../components/Tooltip.astro';
     </div>
   </div>
 
-  <!-- Org-wide skills callout — populated by client script; hidden until org-wide skills load -->
-  <div id="orgwide-section" class="hidden mb-10 p-5 bg-violet-50 border border-violet-200 rounded-xl">
-    <div class="flex items-center justify-between gap-2 mb-1">
-      <div class="flex items-center gap-2">
-        <span class="px-1.5 py-0.5 text-xs font-medium bg-violet-100 text-violet-700 rounded">Org-wide</span>
-        <h2 class="text-sm font-semibold text-gray-700 m-0">Available to all Nava staff</h2>
-      </div>
-      <a id="orgwide-view-all" href="/skills" class="text-xs text-plum-600 hover:text-plum-700 no-underline hidden flex-shrink-0">View all org-wide skills →</a>
-    </div>
-    <p class="text-xs text-gray-500 mb-4 m-0">These skills are available in Claude Chat and Claude for Work — no installation needed.</p>
-    <div id="orgwide-grid"></div>
-  </div>
-
-  <!-- Search -->
-  <div class="mt-8 mb-8">
-    <div class="relative">
-      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none" aria-hidden="true">🔍</span>
-      <input
-        type="search"
-        id="global-search"
-        placeholder="Search skills, agents, and plugins..."
-        autocomplete="off"
-        aria-label="Search skills, agents, and plugins"
-        class="w-full pl-9 pr-4 py-2.5 text-sm border border-gray-200 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-plum-300 focus:border-plum-400 placeholder:text-gray-600"
-      />
-    </div>
-  </div>
-
   <!-- Browse view -->
   <div id="browse-view">
 
@@ -80,9 +77,6 @@ import Tooltip from '../components/Tooltip.astro';
           <span class="text-xs text-gray-600" id="skills-count"></span>
           <Tooltip text='A Skill is a reusable prompt workflow (SKILL.md) that guides an AI through a specific task — like "debug", "write tests", or "plan implementation". You invoke it deliberately.' width="w-64" />
         </div>
-        <a id="skills-expand" href="/skills" class="text-xs text-plum-600 hover:text-plum-700 no-underline hidden">
-          View all →
-        </a>
       </div>
       <div id="skills-grid">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 animate-pulse">
@@ -154,8 +148,8 @@ import Tooltip from '../components/Tooltip.astro';
 <script>
 import { fetchApi } from '../lib/api.mjs';
 import { track, debounce } from '../lib/usage.mjs';
-import { renderSkillCard, escapeHtml, renderCategoryTiles, renderNewThisWeek, renderSkillGrid } from '../lib/render.mjs';
-import { CATEGORIES } from '../lib/categories.mjs';
+import { renderSkillCard, escapeHtml, renderNewThisWeek, renderSkillGrid, renderSearchGrid } from '../lib/render.mjs';
+import { CATEGORIES, matchesSelectedCategories, matchesSkillSource } from '../lib/categories.mjs';
 import { getFavorites, initFavoriteButtons, initFromUser, removeFavorite } from '../lib/favorites.mjs';
 import type { Skill, Plugin, SearchItem } from '../lib/types';
 
@@ -215,13 +209,46 @@ const resultsList = document.getElementById('results-list')!;
 const searchSummary = document.getElementById('search-summary')!;
 const noResults = document.getElementById('no-results')!;
 
-const TYPE_STYLES: Record<string, string> = {
-  plugin: 'bg-plum-50 text-plum-700',
-  skill:  'bg-gray-100 text-gray-600',
-  agent:  'bg-blue-50 text-blue-700',
-};
-
 let searchIndex: SearchItem[] = [];
+let catalogSkills: Skill[] = [];
+let selectedCategories: string[] = [];
+let selectedSource: 'org-wide' | 'claude-code' | null = null;
+
+const marketplaceFilter = document.getElementById('marketplace-filter') as HTMLDetailsElement;
+const orgWideOption = document.getElementById('marketplace-org-wide') as HTMLInputElement;
+const claudeCodeOption = document.getElementById('marketplace-claude-code') as HTMLInputElement;
+document.getElementById('marketplace-category-options')!.innerHTML = CATEGORIES
+  .filter(category => category.browsable)
+  .sort((first, second) => first.label.localeCompare(second.label))
+  .map(category => `<label class="flex items-center gap-2 text-sm text-gray-700 cursor-pointer"><input type="checkbox" class="marketplace-category-option" value="${escapeHtml(category.id)}" /> <span>${escapeHtml(category.label)}</span></label>`)
+  .join('');
+
+function updateMarketplaceFilter() {
+  selectedCategories = [...document.querySelectorAll<HTMLInputElement>('.marketplace-category-option:checked')].map(option => option.value);
+  selectedSource = orgWideOption.checked ? 'org-wide' : claudeCodeOption.checked ? 'claude-code' : null;
+  const count = selectedCategories.length + Number(selectedSource !== null);
+  document.getElementById('marketplace-filter-label')!.textContent = count ? `Filters (${count})` : 'Filter by category';
+  lastHomeCount = renderResults((globalSearch as HTMLInputElement).value);
+}
+
+marketplaceFilter.addEventListener('change', event => {
+  if (event.target === orgWideOption && orgWideOption.checked) claudeCodeOption.checked = false;
+  if (event.target === claudeCodeOption && claudeCodeOption.checked) orgWideOption.checked = false;
+  updateMarketplaceFilter();
+});
+document.getElementById('marketplace-filter-clear')!.addEventListener('click', () => {
+  marketplaceFilter.querySelectorAll<HTMLInputElement>('input[type="checkbox"]').forEach(option => { option.checked = false; });
+  updateMarketplaceFilter();
+});
+document.addEventListener('click', event => {
+  if (!marketplaceFilter.contains(event.target as Node)) marketplaceFilter.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && marketplaceFilter.open) {
+    marketplaceFilter.open = false;
+    marketplaceFilter.querySelector('summary')?.focus();
+  }
+});
 
 // Categories section is hidden — fetch skills and plugins directly.
 // Previously fetched ?slugs= for the category grid which poisoned the CloudFront cache
@@ -230,10 +257,7 @@ Promise.all([
   fetchApi('/skills'),
   fetchApi('/plugins'),
 ]).then(([{ skills }, { plugins }]: [{ skills: Skill[] }, { plugins: Plugin[] }]) => {
-  // Category tiles — skill count is driven by s.category membership over the
-  // full /skills payload (includes org-wide skills), computed here rather than
-  // via a scoped ?slugs= fetch (which poisoned the CloudFront cache).
-  document.getElementById('category-grid')!.innerHTML = renderCategoryTiles(CATEGORIES, skills);
+  catalogSkills = skills.filter(skill => skill.type === 'skill');
   // "New This Week" is scoped to org-wide (enterprise) skills/agents only.
   const newThisWeekHtml = renderNewThisWeek(
     skills.filter(s => s.source === 'enterprise'),
@@ -244,24 +268,7 @@ Promise.all([
   // for the Org-wide section that follows.
   if (!newThisWeekHtml) document.getElementById('new-this-week-heading')?.classList.add('hidden');
 
-  // Org-wide (enterprise) skills get their own callout — show 6 most recent with link to /skills.
-  const orgWide = skills.filter(s => s.type === 'skill' && s.source === 'enterprise')
-    .sort((a, b) => new Date(b.last_updated || 0).getTime() - new Date(a.last_updated || 0).getTime());
-  const orgSection = document.getElementById('orgwide-section');
-  const orgGrid = document.getElementById('orgwide-grid');
-  const orgViewAll = document.getElementById('orgwide-view-all');
-  if (orgSection && orgGrid && orgWide.length) {
-    orgGrid.innerHTML = renderSkillGrid(orgWide.slice(0, 6));
-    if (orgViewAll && orgWide.length > 0) {
-      orgViewAll.textContent = `View all ${orgWide.length} org-wide skills →`;
-      orgViewAll.classList.remove('hidden');
-    }
-    orgSection.classList.remove('hidden');
-  }
-
-  // Community skills (synonymous with "Claude Code skills" in the UI) only in the
-  // main grid (org-wide shown separately above)
-  const allSkills = skills.filter(s => s.type === 'skill' && s.source !== 'enterprise');
+  const allSkills = skills.filter(skill => skill.type === 'skill');
   const allAgents = skills.filter(s => s.type === 'agent');
 
   // Plugins — section hidden, guard against missing DOM elements
@@ -289,7 +296,7 @@ Promise.all([
 
   // Skills grid
   document.getElementById('skills-count')!.textContent = `(${allSkills.length})`;
-  renderGrid('skills-grid', 'skills-expand', allSkills);
+  document.getElementById('skills-grid')!.innerHTML = renderSkillGrid(allSkills);
 
   // Agents grid — always render (section is visible by default with skeleton)
   document.getElementById('agents-count')!.textContent = `(${allAgents.length})`;
@@ -309,23 +316,29 @@ Promise.all([
       meta: `${p.skills_count || 0} skills`,
       keywords: '',
     })),
-    ...[...orgWide, ...allSkills].map((s): SearchItem => ({
+    ...allSkills.map((s): SearchItem => ({
       type: 'skill',
       name: s.name,
       description: s.description || '',
       url: `/skills/${s.slug}`,
       meta: s.plugin,
       keywords: [s.plugin, ...(s.compatibility || [])].join(' '),
+      skill: s,
     })),
     ...allAgents.map((s): SearchItem => ({
       type: 'agent',
       name: s.name,
       description: s.description || '',
-      url: `/skills/${s.slug}`,
+      url: `/agents/${s.slug}`,
       meta: s.plugin,
       keywords: [s.plugin, ...(s.compatibility || [])].join(' '),
+      skill: s,
     })),
   ];
+
+  if (selectedCategories.length || selectedSource || (globalSearch as HTMLInputElement).value.trim()) {
+    lastHomeCount = renderResults((globalSearch as HTMLInputElement).value);
+  }
 
   initGithubLinks();
   initFavoriteButtons();
@@ -333,9 +346,7 @@ Promise.all([
   // stopPropagation in initFavoriteButtons only blocks bubbling — other listeners
   // on the same element still fire, and toggleFavorite is synchronous so state
   // is already updated by the time this runs.
-  document.querySelectorAll('#skills-grid .fav-btn, #agents-grid .fav-btn, #orgwide-grid .fav-btn').forEach(btn => {
-    btn.addEventListener('click', () => renderHomepageFavorites());
-  });
+  initFavoriteRefresh();
 }).catch(err => {
   if (!err.message.startsWith('Unauthorized')) {
     document.getElementById('skills-grid')!.innerHTML = '<p class="text-sm text-gray-500">Failed to load skills. Please refresh the page.</p>';
@@ -358,6 +369,8 @@ function renderGrid(gridId: string, expandBtnId: string, items: Skill[]) {
 
 function initGithubLinks() {
   document.querySelectorAll<HTMLElement>('[data-github-url]').forEach(el => {
+    if (el.dataset.githubInit) return;
+    el.dataset.githubInit = '1';
     el.addEventListener('click', e => {
       const url = el.dataset.githubUrl;
       if (url) { e.preventDefault(); e.stopPropagation(); window.open(url, '_blank', 'noopener'); }
@@ -365,16 +378,45 @@ function initGithubLinks() {
   });
 }
 
+function initFavoriteRefresh() {
+  document.querySelectorAll<HTMLElement>('#skills-grid .fav-btn, #agents-grid .fav-btn, #results-list .fav-btn').forEach(button => {
+    if (button.dataset.homeFavoriteInit) return;
+    button.dataset.homeFavoriteInit = '1';
+    button.addEventListener('click', renderHomepageFavorites);
+  });
+}
+
 // Search
 function renderResults(query: string) {
   const q = query.toLowerCase().trim();
-  if (!q) {
+  if (!q && !selectedCategories.length && !selectedSource) {
     browseView.classList.remove('hidden');
     searchResults.classList.add('hidden');
     return 0;
   }
   browseView.classList.add('hidden');
   searchResults.classList.remove('hidden');
+
+  if (selectedCategories.length || selectedSource) {
+    const matches = catalogSkills.filter(skill =>
+      matchesSkillSource(skill.source, selectedSource) &&
+      matchesSelectedCategories(skill.category, selectedCategories) &&
+      (!q || skill.name?.toLowerCase().includes(q) ||
+        skill.description?.toLowerCase().includes(q) ||
+        skill.plugin?.toLowerCase().includes(q) ||
+        (skill.tags ?? []).some(tag => tag.toLowerCase().includes(q)))
+    );
+    const labels = CATEGORIES.filter(category => selectedCategories.includes(category.id)).map(category => category.label);
+    if (selectedSource) labels.push(selectedSource === 'org-wide' ? 'Org-wide' : 'Claude Code');
+    if (query.trim()) labels.push(`"${query.trim()}"`);
+    searchSummary.textContent = `${matches.length} result${matches.length === 1 ? '' : 's'} for ${labels.join(' · ')}`;
+    noResults.classList.toggle('hidden', matches.length > 0);
+    resultsList.innerHTML = matches.length ? renderSkillGrid(matches) : '';
+    initGithubLinks();
+    initFavoriteButtons();
+    initFavoriteRefresh();
+    return matches.length;
+  }
 
   const matches = searchIndex.filter(item =>
     item.name.toLowerCase().includes(q) ||
@@ -386,16 +428,10 @@ function renderResults(query: string) {
   searchSummary.textContent = `${matches.length} result${matches.length !== 1 ? 's' : ''} for "${query}"`;
   noResults.classList.toggle('hidden', matches.length > 0);
 
-  resultsList.innerHTML = matches.map(item => `
-    <a href="${escapeHtml(item.url)}" class="flex items-start gap-3 px-4 py-3 bg-white border border-gray-200 rounded-lg hover:border-plum-300 hover:shadow-sm no-underline transition-all group">
-      <span class="mt-0.5 px-1.5 py-0.5 text-xs font-medium rounded flex-shrink-0 ${TYPE_STYLES[item.type] || 'bg-gray-100 text-gray-600'}">${escapeHtml(item.type)}</span>
-      <div class="min-w-0">
-        <p class="text-sm font-semibold text-gray-900 m-0 group-hover:text-plum-700 transition-colors">${escapeHtml(item.name)}</p>
-        ${item.description ? `<p class="text-xs text-gray-500 m-0 mt-0.5 truncate">${escapeHtml(item.description)}</p>` : ''}
-      </div>
-      <span class="ml-auto text-xs text-gray-600 flex-shrink-0 mt-0.5">${escapeHtml(item.meta)}</span>
-    </a>
-  `).join('');
+  resultsList.innerHTML = matches.length ? renderSearchGrid(matches) : '';
+  initGithubLinks();
+  initFavoriteButtons();
+  initFavoriteRefresh();
 
   return matches.length;
 }

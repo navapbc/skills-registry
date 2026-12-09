@@ -1,6 +1,6 @@
 // Category definitions for the API layer.
 //
-// This duplicates the id/label/metadata of the 5 hub categories that also live
+// This duplicates the id/label/metadata of the hub categories that also live
 // in the frontend config (src/lib/categories.mjs). The two are kept in sync by
 // a parity test (tests/categories-parity.test.mjs) because the API Lambda zip
 // only bundles functions/api/ — the frontend module cannot be imported here at
@@ -59,6 +59,23 @@ export const CATEGORIES = [
     icon: 'code',
     browsable: true,
   },
+  {
+    id: 'engineering',
+    label: 'Engineering',
+    subtitle: 'Build and maintain software',
+    hero_description:
+      'Skills for software development, testing, infrastructure, deployment, and technical planning.',
+    accent_color: '#0E7490',
+    icon: 'code',
+    browsable: true,
+  },
 ];
 
 export const CATEGORY_IDS = CATEGORIES.map(c => c.id);
+
+export function normalizeCategoryValue(value) {
+  if (value == null || value === '') return [];
+  if (typeof value === 'string') return [value];
+  if (!Array.isArray(value) || value.some(category => typeof category !== 'string' || !category)) return null;
+  return [...new Set(value)];
+}

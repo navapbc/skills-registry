@@ -9,8 +9,8 @@ describe('catLabel', () => {
   it('maps a known id to its label', () => {
     expect(catLabel('build-and-ship')).toBe('Build & Ship');
   });
-  it('accepts an array and uses the first element', () => {
-    expect(catLabel(['personal-productivity'])).toBe('Personal Productivity');
+  it('labels every category in an array', () => {
+    expect(catLabel(['personal-productivity', 'build-and-ship'])).toBe('Personal Productivity, Build & Ship');
   });
   it('falls back to the raw id when unknown', () => {
     expect(catLabel('mystery')).toBe('mystery');
@@ -29,6 +29,12 @@ describe('catSelectOptions', () => {
   });
   it('renders one option per category', () => {
     expect(catSelectOptions('').match(/<option/g).length).toBe(SKILL_CATEGORIES.length);
+  });
+  it('selects multiple categories and retains unknown IDs', () => {
+    const html = catSelectOptions(['personal-productivity', 'build-and-ship', 'legacy'], { multiple: true });
+    expect(html).toContain('<option value="personal-productivity" selected>');
+    expect(html).toContain('<option value="build-and-ship" selected>');
+    expect(html).toContain('<option value="legacy" selected>legacy</option>');
   });
 });
 

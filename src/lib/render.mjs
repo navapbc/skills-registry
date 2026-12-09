@@ -1,4 +1,4 @@
-import { CATEGORIES } from './categories.mjs';
+import { CATEGORIES, getSkillCategories } from './categories.mjs';
 import { renderIcon } from './icons.mjs';
 
 // Lookup for the skill-card category badge (id -> { label, accent_color, … }).
@@ -75,7 +75,7 @@ function submitterEmail(skill) {
   return skill.author && skill.author.includes('@') ? skill.author : null;
 }
 
-export function renderSkillCard(skill, showPlugin = true) {
+export function renderSkillCard(skill, showPlugin = true, showType = false) {
   const committer = skill.committer;
   const displayName = authorDisplayName(skill);
   // Frontmatter identity has no GitHub profile — only link out for committer-sourced attribution.
@@ -86,18 +86,18 @@ export function renderSkillCard(skill, showPlugin = true) {
   const compatStr = skill.compatibility.slice(0, 2).join(', ') +
     (skill.compatibility.length > 2 ? ` +${skill.compatibility.length - 2}` : '');
 
-  // Category badge: the skill's category display name tinted with its accent
-  // color, shown in place of the plugin tag. Falls back to the plugin tag
-  // (e.g. skills-registry) when the skill has no resolvable category.
-  const cat = skill.category ? CATEGORY_BY_ID.get(skill.category) : null;
+  const categories = getSkillCategories(skill.category).map(id => CATEGORY_BY_ID.get(id)).filter(Boolean);
   const pluginBadge = showPlugin
-    ? (cat
-      ? `<span class="px-1.5 py-0.5 text-xs font-medium rounded" style="color:${escapeHtml(cat.accent_color)};background:${escapeHtml(cat.accent_color)}22">${escapeHtml(cat.label)}</span>`
+    ? (categories.length
+      ? categories.map(category => `<span class="px-1.5 py-0.5 text-xs font-medium rounded" style="color:${escapeHtml(category.accent_color)};background:${escapeHtml(category.accent_color)}22">${escapeHtml(category.label)}</span>`).join('')
       : `<span class="px-1.5 py-0.5 text-xs font-medium bg-plum-50 text-plum-700 rounded">${escapeHtml(skill.plugin)}</span>`)
     : '';
   const agentBadge = skill.type === 'agent'
     ? `<span class="px-1.5 py-0.5 text-xs font-medium bg-blue-50 text-blue-700 rounded">agent</span>`
     : '';
+  const typeBadge = showType
+    ? `<span class="px-1.5 py-0.5 text-xs font-medium rounded ${skill.type === 'agent' ? 'bg-blue-50 text-blue-700' : 'bg-gray-100 text-gray-600'}">${escapeHtml(skill.type)}</span>`
+    : agentBadge;
   const sensitiveBadge = skill.sensitive_data
     ? `<span class="px-1.5 py-0.5 text-xs font-medium bg-amber-50 text-amber-700 rounded" title="Contains sensitive data">⚠</span>`
     : '';
@@ -139,7 +139,7 @@ export function renderSkillCard(skill, showPlugin = true) {
   >
     <div class="flex items-start justify-between gap-2 flex-wrap pr-5">
       <span class="font-semibold text-sm text-gray-900">${escapeHtml(skill.name)}</span>
-      <div class="flex items-center gap-1 flex-wrap">${pluginBadge}${agentBadge}${sensitiveBadge}${anthropicBadge}${orgWideBadge}</div>
+      <div class="flex items-center gap-1 flex-wrap">${pluginBadge}${typeBadge}${sensitiveBadge}${anthropicBadge}${orgWideBadge}</div>
     </div>
     <p class="text-xs text-gray-500 leading-relaxed m-0 flex-1">${escapeHtml(preview)}</p>
     ${tags}
@@ -159,6 +159,18 @@ export function renderSkillGrid(skills, showPlugin = true) {
   if (!skills.length) return '<p class="text-sm text-gray-400 italic">No skills found.</p>';
   return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
     ${skills.map(s => `<div class="h-full">${renderSkillCard(s, showPlugin)}</div>`).join('')}
+  </div>`;
+}
+
+export function renderSearchGrid(items) {
+  return `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    ${items.map(item => item.skill
+      ? `<div class="h-full">${renderSkillCard(item.skill, true, true)}</div>`
+      : `<a href="${escapeHtml(item.url)}" class="h-full flex flex-col gap-3 p-4 bg-white border border-gray-200 rounded-lg hover:shadow-md hover:border-gray-300 no-underline text-gray-900">
+          <div class="flex items-start justify-between gap-2"><span class="font-semibold text-sm text-gray-900">${escapeHtml(item.name)}</span><span class="px-1.5 py-0.5 text-xs font-medium bg-plum-50 text-plum-700 rounded">Plugin</span></div>
+          <p class="text-xs text-gray-500 leading-relaxed m-0 flex-1">${escapeHtml(item.description || '')}</p>
+          <span class="text-xs text-gray-400">${escapeHtml(item.meta)}</span>
+        </a>`).join('')}
   </div>`;
 }
 
@@ -462,11 +474,11 @@ export function renderWhatsNewGroups(skills) {
 
 // Homepage category tiles. One tile per browsable category: top accent bar,
 // icon, display name, subtitle, and a dynamic skill count. Count is driven by
-// skill category membership (s.category === cat.id), which includes org-wide
+// skill category membership, which includes org-wide
 // skills. Whole tile links to the category detail page.
 export function renderCategoryTiles(categories, allSkills) {
   const tiles = categories.filter(cat => cat.browsable).map(cat => {
-    const count = allSkills.filter(s => s.category === cat.id).length;
+    const count = allSkills.filter(skill => getSkillCategories(skill.category).includes(cat.id)).length;
     const icon = renderIcon(cat.icon, { size: 22 });
     return `
       <a href="/category/${escapeHtml(cat.id)}"
@@ -499,8 +511,10 @@ export function renderNewThisWeek(allSkills, categories) {
   if (!newSkills.length) return '';
 
   function getCategoryLabel(skill) {
-    const cat = categories.find(c => c.id === skill.category);
-    return cat ? cat.label : '';
+    return getSkillCategories(skill.category)
+      .map(id => categories.find(category => category.id === id)?.label)
+      .filter(Boolean)
+      .join(', ');
   }
 
   const cards = newSkills.map(skill => {
@@ -577,7 +591,7 @@ function renderCategorySkillRow(skill) {
 }
 
 export function renderCategoryDetail(category, allSkills) {
-  const skills = allSkills.filter(s => s.category === category.id);
+  const skills = allSkills.filter(skill => getSkillCategories(skill.category).includes(category.id));
   const accent = category.accent_color || category.borderColor || '#6b7280';
   const icon = renderIcon(category.icon, { size: 28 });
 

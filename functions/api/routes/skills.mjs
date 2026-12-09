@@ -2,6 +2,7 @@ import { randomUUID } from 'crypto';
 import { ddb, tables, GetCommand, PutCommand, UpdateCommand, DeleteCommand, ScanCommand, BatchGetCommand } from '../lib/dynamo.mjs';
 import { can, atLeast } from '../lib/permissions.mjs';
 import { writeAudit } from '../lib/audit.mjs';
+import { normalizeCategoryValue } from '../lib/categories.mjs';
 
 const REQUIRED_FIELDS = ['slug', 'name', 'description', 'plugin', 'repo', 'path', 'author', 'compatibility', 'type'];
 
@@ -69,6 +70,8 @@ export function skillsRoutes(app) {
 
     const missing = REQUIRED_FIELDS.filter((f) => body[f] === undefined || body[f] === '');
     if (missing.length) return c.json({ error: `Missing fields: ${missing.join(', ')}` }, 400);
+    const category = normalizeCategoryValue(body.category);
+    if (category === null) return c.json({ error: 'category must be a string or an array of nonempty strings' }, 400);
 
     const now = new Date().toISOString();
     const skill = {
@@ -83,6 +86,7 @@ export function skillsRoutes(app) {
       sensitive_data: body.sensitive_data ?? false,
       content: body.content ?? '',
       tags: body.tags ?? [],
+      category,
       last_updated: now,
     };
 
@@ -103,6 +107,8 @@ export function skillsRoutes(app) {
 
     const body = await c.req.json().catch(() => null);
     if (!body) return c.json({ error: 'Invalid JSON' }, 400);
+    const category = body.category === undefined ? undefined : normalizeCategoryValue(body.category);
+    if (category === null) return c.json({ error: 'category must be a string or an array of nonempty strings' }, 400);
 
     const now = new Date().toISOString();
     const updated = {
@@ -117,6 +123,7 @@ export function skillsRoutes(app) {
       updated_by: user.user_id,
       status: atLeast(user, 'maintain') ? (body.status ?? existing.Item.status) : 'pending',
       tags: body.tags ?? existing.Item.tags ?? [],
+      ...(category !== undefined && { category }),
     };
 
     await ddb.send(new PutCommand({ TableName: tables.skills(), Item: updated }));

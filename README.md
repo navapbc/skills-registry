@@ -199,7 +199,7 @@ pnpm sync:v2      # Sync GitHub org skills into DynamoDB (requires AWS + GITHUB_
 pnpm test         # Run vitest test suite
 ```
 
-The dev server doesn't enforce auth — CloudFront auth only runs in AWS. API calls from the local dev server will fail unless you have a valid `__session` cookie or run against a deployed environment.
+The Astro dev server doesn't provide the API or enforce auth. Use a deployed environment with a valid `__session` cookie for API-backed pages; CloudFront auth runs in AWS.
 
 ---
 

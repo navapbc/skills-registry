@@ -11,6 +11,13 @@ import { SKILL_CATEGORIES } from '../src/lib/admin/format.mjs';
 const METADATA_FIELDS = ['label', 'subtitle', 'hero_description', 'accent_color', 'icon', 'browsable'];
 
 describe('category id/label/metadata parity across sources', () => {
+  it('exposes Engineering as a browsable category', () => {
+    expect(FRONTEND.find(category => category.id === 'engineering')).toMatchObject({
+      label: 'Engineering',
+      browsable: true,
+    });
+  });
+
   it('frontend and API define the same category ids', () => {
     expect([...API.map(c => c.id)].sort()).toEqual([...FRONTEND.map(c => c.id)].sort());
   });

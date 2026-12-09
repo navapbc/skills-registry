@@ -1,7 +1,26 @@
 // Category definitions for the homepage tiles and category detail pages.
 // Category membership (tiles' skill count, detail-page list, tag pills) is
-// driven by each skill's `category` field (s.category === cat.id), not a
-// per-category slug list.
+// driven by each skill's `category` field, not a per-category slug list.
+/** @param {string | string[] | null | undefined} category @returns {string[]} */
+export function getSkillCategories(category) {
+  if (Array.isArray(category)) return category.filter(Boolean);
+  return category ? [category] : [];
+}
+
+/** @param {string | string[] | null | undefined} category @param {string[]} selectedCategories */
+export function matchesSelectedCategories(category, selectedCategories) {
+  if (!selectedCategories.length) return true;
+  const skillCategories = getSkillCategories(category);
+  return selectedCategories.every(selectedCategory => skillCategories.includes(selectedCategory));
+}
+
+/** @param {string | undefined} source @param {'org-wide' | 'claude-code' | null} selectedSource */
+export function matchesSkillSource(source, selectedSource) {
+  if (selectedSource === 'org-wide') return source === 'enterprise';
+  if (selectedSource === 'claude-code') return source !== 'enterprise';
+  return true;
+}
+
 export const CATEGORIES = [
   {
     id: 'write-and-review',
@@ -58,6 +77,20 @@ export const CATEGORIES = [
       'Have an idea for a Build & Ship skill? PR automation, MCP setup, program onboarding, and code review are all good candidates.',
     borderColor: '#fcd34d',
     textColor: '#92400e',
+  },
+  {
+    id: 'engineering',
+    label: 'Engineering',
+    subtitle: 'Build and maintain software',
+    hero_description:
+      'Skills for software development, testing, infrastructure, deployment, and technical planning.',
+    accent_color: '#0E7490',
+    icon: 'code',
+    browsable: true,
+    contribution_prompt:
+      'Have an idea for an Engineering skill? Code review, testing, deployment, and infrastructure workflows are all good candidates.',
+    borderColor: '#67e8f9',
+    textColor: '#0e7490',
   },
   {
     id: 'team-automations',
