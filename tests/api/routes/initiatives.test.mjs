@@ -111,6 +111,18 @@ function initiative(overrides = {}) {
   };
 }
 
+const REGISTRATION_FIELDS = {
+  initiative_link: 'https://staging.hub.navapbc.com/initiatives',
+  contributors: 'New Contributor; Another Contributor',
+  registered_as_community_practitioner: 'Yes',
+  registered_on_behalf_of_nava: 'No',
+  applicable_organization_or_team: 'Delivery team',
+  summary_or_description: 'A new registration with both legacy narratives retained.',
+  how_to_engage: 'Try the prototype and share feedback.',
+  related_topics: 'Prototyping; Knowledge sharing',
+  how_to_ask_questions: 'Ask in the initiative discussion channel.',
+};
+
 const META = {
   status: SEED_COMPLETE,
   last_run_at: '2026-08-24T12:00:00.000Z',
@@ -317,6 +329,66 @@ describe('initiatives payload boundaries', () => {
     ]) {
       expect(got).toHaveProperty(field);
     }
+  });
+
+  it.each(['/api/initiatives', '/api/initiatives?id=init-2'])(
+    'serves registration fields alongside unchanged legacy fields at %s',
+    async (path) => {
+      const headers = as('user');
+      const stored = initiative({
+        ...REGISTRATION_FIELDS,
+        project: '',
+        unapproved_registration_field: 'not for publication',
+      });
+      queueReads({ initiatives: [stored] });
+
+      const res = await app.request(path, { headers });
+      expect(res.status).toBe(200);
+      const [got] = (await res.json()).initiatives;
+
+      const {
+        record_type,
+        source_location,
+        unapproved_registration_field,
+        ...expected
+      } = stored;
+      expect(got).toEqual({ ...expected, resolved_project: null });
+    },
+  );
+
+  it('does not invent registration fields for legacy-only records', async () => {
+    const headers = as('user');
+    queueReads();
+
+    const res = await app.request('/api/initiatives', { headers });
+    expect(res.status).toBe(200);
+    const [got] = (await res.json()).initiatives;
+
+    for (const field of Object.keys(REGISTRATION_FIELDS)) {
+      expect(got).not.toHaveProperty(field);
+    }
+    expect(got).toMatchObject({
+      summary: initiative().summary,
+      description: initiative().description,
+      contacts: initiative().contacts,
+      link: initiative().link,
+    });
+  });
+
+  it('preserves explicitly blank registration fields', async () => {
+    const headers = as('user');
+    const blankFields = Object.fromEntries(
+      Object.keys(REGISTRATION_FIELDS).map((field) => [field, '']),
+    );
+    queueReads({ initiatives: [initiative(blankFields)] });
+
+    const res = await app.request('/api/initiatives', { headers });
+    expect(res.status).toBe(200);
+    const [got] = (await res.json()).initiatives;
+
+    expect(got).toMatchObject(blankFields);
+    expect(got.summary).toBe(initiative().summary);
+    expect(got.description).toBe(initiative().description);
   });
 
   it('withholds a stored column that is not on the allowlist', async () => {
