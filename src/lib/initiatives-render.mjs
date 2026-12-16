@@ -8,11 +8,7 @@
 import { escapeHtml, truncate } from './render.mjs';
 import { renderArchetypeBadge } from './archetype-badge.mjs';
 
-// The sheet's multi-value separator is `;`. Measured: `contacts` and `link` both
-// use it, and no cell uses a comma as a separator. A comma is accepted anyway
-// because a hand-edited sheet will eventually contain one, and written as a
-// character class so a third separator is a one-line change — the same shape as
-// splitArchetypeCell in functions/api/lib/projects.mjs.
+// Accept both legacy semicolon-separated values and comma-separated lists.
 const SEPARATOR = /[;,]/;
 
 /**
@@ -64,13 +60,11 @@ export function filterInitiatives(initiatives, {
     if (exposure !== 'all' && !listHas(i.exposure, exposure)) return false;
     if (tag !== 'all' && !listHas(i.tags, tag)) return false;
     if (q) {
-      // `contacts` is in the haystack because searching for a colleague's name is
-      // one of the obvious ways someone arrives here. Both `summary` and
-      // `description` are searched: they are complementary rather than duplicated —
-      // all 46 rows carry a summary, only 37 a description.
       const haystack = [
         i.title, i.summary, i.description, i.use_case, i.contacts, i.tags,
         i.project, i.resolved_project?.project_name,
+        i.summary_or_description, i.contributors, i.applicable_organization_or_team,
+        i.related_topics, i.how_to_engage, i.how_to_ask_questions,
       ].filter(Boolean).join(' ').toLowerCase();
       if (!haystack.includes(q)) return false;
     }
@@ -234,19 +228,12 @@ const plain = (value) => (isBlank(value) ? NONE_LISTED : escapeHtml(value));
  */
 const row = (label, value, render = plain) => rowShell(label, render(value));
 
-/**
- * A field that gets the full width of the page rather than a grid cell.
- *
- * The sheet's narrative answers run to sentences and paragraphs. In the two-column
- * grid a long answer wraps to a tall thin column and drags its neighbour's row
- * height with it. These rows are also rule-separated: without a divider,
- * consecutive multiline values run together and the label is the only cue that a
- * new field started.
- */
-const stackedRow = (label, value, render = plain) => `<div class="py-3 first:pt-0 last:pb-0">
-     <dt class="text-xs text-gray-600">${escapeHtml(label)}</dt>
-     <dd class="text-sm text-gray-800 mt-1 m-0 whitespace-pre-line">${render(value)}</dd>
-   </div>`;
+const questionCard = (label, value, render = plain) => `<div class="rounded-lg border border-gray-200 bg-white p-5 min-w-0">
+    <h3 class="text-sm font-semibold text-gray-900 m-0">${escapeHtml(label)}</h3>
+    <div class="text-sm text-gray-800 mt-2 mb-0 whitespace-pre-line break-words">${render(value)}</div>
+  </div>`;
+
+const preferPopulated = (value, fallback) => isBlank(value) ? fallback : value;
 
 /**
  * A semicolon-separated cell as a list, so eight names do not read as one string.
@@ -359,16 +346,20 @@ function renderProjectNameLink(name, spaceKey) {
 
 const BLURB_LIMIT = 180;
 
+function summaryOrDescription(initiative) {
+  if (!isBlank(initiative.summary_or_description)) return initiative.summary_or_description;
+  return [initiative.summary, initiative.description]
+    .filter((value) => !isBlank(value))
+    .join('\n\n');
+}
+
 /**
  * The card's blurb.
  *
- * `summary` first because it is the only one of the two populated on every row —
- * 46 of 46, against 37 for `description`. The fallback matters in the other
- * direction too: a row could carry a description and no summary, and a card with
- * an empty blurb beside a populated detail page reads as a bug.
+ * Prefer the current registration narrative, with legacy fields as fallbacks.
  */
 const cardBlurb = (initiative) =>
-  truncate(initiative.summary || initiative.description || '', BLURB_LIMIT);
+  truncate(summaryOrDescription(initiative), BLURB_LIMIT);
 
 /**
  * One card per initiative.
@@ -579,74 +570,63 @@ export function renderRelatedContractsSection(initiative) {
  * unlabelled the moment someone edits the sheet.
  */
 const DETAIL_FIELDS = [
-  ['Use case', 'use_case'],
-  ['Exposure', 'exposure'],
-  ['Practice', 'practice'],
-  ['Status', 'status'],
-  ['Contacts', 'contacts', renderNameList],
-  ['AI governance', 'ai_governance'],
-  ['Submitted by', 'submitted_by'],
-  // Free text from the sheet — `Jun 25, 2026, 7:00:00 PM`. Rendered by `plain`,
-  // which never parses it, for the same reason `status` is not parsed: it is the
-  // answer someone typed.
-  ['Submitted', 'timestamp'],
+  ['Initiative link', 'initiative_link', renderLinks],
+  ['Project or program', 'project'],
+  ['Contributors', 'contributors', renderNameList],
+  ['Registered as a community practitioner', 'registered_as_community_practitioner'],
+  ['Registered on behalf of Nava', 'registered_on_behalf_of_nava'],
+  ['Applicable organization or team', 'applicable_organization_or_team'],
 ];
 
-/**
- * Fields whose values are prose or lists, given a full-width row each.
- *
- * Split from DETAIL_FIELDS because these are answers, not attributes: the sheet
- * records them as free text and several run to multiple sentences.
- *
- * `Summary` and `Description` are BOTH here and are not duplicates. All 46 rows
- * carry a summary; 37 carry a description. The 9 that do not are the Substack and
- * marketing entries, whose summary is the whole of what the sheet records — so
- * dropping either field would blank a real answer on part of the set.
- */
-const NARRATIVE_FIELDS = [
-  ['Summary', 'summary'],
-  ['Description', 'description'],
-  ['Links', 'link', renderLinks],
+const ENGAGEMENT_FIELDS = [
+  ['How to engage', 'how_to_engage'],
+  ['Related topics', 'related_topics'],
+  ['How to ask questions', 'how_to_ask_questions'],
 ];
 
 export function renderInitiativeDetail(initiative, capturedAt) {
+  const display = {
+    ...initiative,
+    initiative_link: preferPopulated(initiative.initiative_link, initiative.link),
+    contributors: preferPopulated(initiative.contributors, initiative.contacts),
+    summary_or_description: summaryOrDescription(initiative),
+  };
   const fields = DETAIL_FIELDS
-    .map(([label, key, render]) => row(label, initiative[key], render)).join('');
-  const narrative = NARRATIVE_FIELDS
-    .map(([label, key, render]) => stackedRow(label, initiative[key], render)).join('');
+    .map(([label, key, render]) => questionCard(label, display[key], render)).join('');
+  const narrative = questionCard('Summary / description', display.summary_or_description);
+  const engagement = ENGAGEMENT_FIELDS
+    .map(([label, key]) => questionCard(label, initiative[key])).join('');
 
   return `
     <a href="/initiatives" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 no-underline mb-5 transition-colors">&larr; All initiatives</a>
 
-    <header class="mb-5">
-      <div class="flex items-center flex-wrap gap-2">
-        ${renderExposureBadge(initiative.exposure)}
+    <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-10">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold uppercase tracking-wider text-gray-600 m-0">Initiative Details</p>
+        <h1 class="text-xl font-bold text-gray-900 mt-3 mb-0 break-words">${escapeHtml(initiative.title || initiative.initiative_id)}</h1>
       </div>
-      <h1 class="text-2xl font-bold text-gray-900 mt-2 mb-1">${escapeHtml(initiative.title || initiative.initiative_id)}</h1>
     </header>
 
-    <div class="space-y-4">
-      <!-- Both sections render unconditionally, and every field in them renders
+    <div class="space-y-12">
+      <!-- All three sections render unconditionally, and every field in them renders
            blank or not, so every record shows the same shape and the same labels. -->
-      <section aria-labelledby="initiative-details-heading" class="rounded-lg p-4 border border-gray-200 bg-white">
-        <h2 id="initiative-details-heading" class="text-sm font-semibold text-gray-900 m-0 mb-3">Details</h2>
-        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 m-0">${fields}</dl>
+      <section aria-labelledby="initiative-about-heading">
+        <h2 id="initiative-about-heading" class="text-2xl font-bold text-gray-900 m-0">About this initiative</h2>
+        <div class="space-y-3 mt-5">${narrative}</div>
       </section>
 
-      <section aria-labelledby="initiative-about-heading" class="rounded-lg p-4 border border-gray-200 bg-white">
-        <h2 id="initiative-about-heading" class="text-sm font-semibold text-gray-900 m-0 mb-1">About</h2>
-        <dl class="divide-y divide-gray-100 m-0">${narrative}</dl>
+      <section aria-labelledby="initiative-details-heading">
+        <h2 id="initiative-details-heading" class="text-2xl font-bold text-gray-900 m-0">Initiative details</h2>
+        <div class="space-y-3 mt-5">${fields}</div>
       </section>
 
-      ${renderProjectSection(initiative)}
-
-      <!-- Follows the Project section deliberately: it answers the question the
-           Project section raises, and it renders nothing at all unless that section
-           resolved a project to join on. -->
-      ${renderRelatedContractsSection(initiative)}
+      <section aria-labelledby="initiative-engagement-heading">
+        <h2 id="initiative-engagement-heading" class="text-2xl font-bold text-gray-900 m-0">Get involved</h2>
+        <div class="space-y-3 mt-5">${engagement}</div>
+      </section>
     </div>
 
-    <p class="text-xs text-gray-600 mt-6 m-0">
+    <p class="text-xs text-gray-600 mt-10 m-0">
       Data captured from the initiatives sheet on ${escapeHtml(formatCapturedAt(capturedAt))}.
       It is not live — re-run the sync workflow to refresh it.
     </p>`;

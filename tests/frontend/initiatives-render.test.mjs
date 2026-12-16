@@ -128,6 +128,15 @@ describe('filterInitiatives', () => {
     expect(filterInitiatives(set, { query: 'voice ai' })).toHaveLength(2);
   });
 
+  it.each([
+    'summary_or_description', 'contributors', 'applicable_organization_or_team',
+    'related_topics', 'how_to_engage', 'how_to_ask_questions',
+  ])('searches the new registration field %s', (field) => {
+    const records = [initiative({ [field]: 'Distinctive registration answer' })];
+    expect(filterInitiatives(records, { query: 'distinctive' })).toHaveLength(1);
+    expect(filterInitiatives(records, { query: 'not present' })).toHaveLength(0);
+  });
+
   it('keeps a row with no use case or exposure out of those facets but in the unfiltered set', () => {
     // The shape of 9 of the 46 real rows.
     const sparse = [initiative({ initiative_id: 'sparse', use_case: '', exposure: '' })];
@@ -350,6 +359,19 @@ describe('renderInitiativeCard', () => {
     const html = renderInitiativeCard(initiative({ summary: 'Short enough.' }));
     expect(html).toContain('Short enough.');
     expect(html).not.toContain('Short enough....');
+  });
+
+  it('prefers the new narrative over legacy card blurbs', () => {
+    const html = renderInitiativeCard(initiative({ summary_or_description: 'Current narrative.' }));
+    expect(html).toContain('Current narrative.');
+    expect(html).not.toContain('Prototype for a multi-benefit navigator.');
+  });
+
+  it('falls back past whitespace-only narratives for card blurbs', () => {
+    const html = renderInitiativeCard(initiative({
+      summary_or_description: ' \n ', summary: ' ', description: 'Legacy description.',
+    }));
+    expect(html).toContain('Legacy description.');
   });
 
   it('escapes a title containing markup', () => {
@@ -695,17 +717,14 @@ describe('renderInitiativeDetail', () => {
     const html = renderInitiativeDetail(initiative({ related_contracts: [] }), null);
     expect(html).toMatch(/<header[^>]*>[\s\S]*?<h1[^>]*>Benefits navigator prototype<\/h1>[\s\S]*?<\/header>/);
     for (const id of ['initiative-details-heading', 'initiative-about-heading',
-      'initiative-project-heading', 'initiative-contracts-heading']) {
+      'initiative-engagement-heading']) {
       expect(html).toContain(`aria-labelledby="${id}"`);
       expect(html).toContain(`<h2 id="${id}"`);
     }
-    expect(html).toContain('<dt class=');
-    expect(html).toContain('<dd class=');
+    expect(html).toContain('Initiative Details');
   });
 
-  it('renders every field label even when every value is blank', () => {
-    // The same-shape-every-record assertion: a reader must be able to tell "the
-    // sheet has no answer" from "this page does not show that field".
+  it('keeps every registration field label when its value is blank', () => {
     const blank = {
       initiative_id: 'x', title: 'X', summary: '', description: '', practice: '',
       exposure: '', contacts: '', submitted_by: '', timestamp: '', use_case: '',
@@ -714,41 +733,76 @@ describe('renderInitiativeDetail', () => {
     };
     const html = renderInitiativeDetail(blank, null);
     for (const label of [
-      'Use case', 'Exposure', 'Practice', 'Status', 'Contacts',
-      'AI governance', 'Submitted by', 'Submitted',
-      'Summary', 'Description', 'Links',
+      'Initiative link', 'Project or program', 'Contributors',
+      'Registered as a community practitioner', 'Registered on behalf of Nava',
+      'Applicable organization or team', 'How to engage', 'Related topics', 'How to ask questions',
+      'Summary / description',
     ]) {
       expect(html).toContain(label);
     }
-    expect(html.match(/None listed/g).length).toBeGreaterThanOrEqual(10);
+    expect(html.match(/None listed/g)).toHaveLength(10);
+    expect(html).not.toContain('>Summary</h3>');
+    expect(html).not.toContain('>Description</h3>');
+    expect(html).toContain('>Summary / description</h3>');
   });
 
-  it('renders contacts as a list, not one run-together string', () => {
+  it('falls back to legacy contacts and link under the new labels', () => {
     const html = renderInitiativeDetail(initiative({ contacts: 'Ada Lovelace; Grace Hopper' }), null);
+    expect(html).toContain('>Contributors</h3>');
     expect(html).toContain('<li>Ada Lovelace</li>');
     expect(html).toContain('<li>Grace Hopper</li>');
+    expect(html).toContain('href="https://example.gov/demo"');
   });
 
-  it('renders a free-text status exactly as written, never parsed as a date', () => {
-    const html = renderInitiativeDetail(initiative({ status: 'Fall 2025 – present' }), null);
-    expect(html).toContain('Fall 2025 – present');
+  it('renders current registration answers instead of superseded legacy fields', () => {
+    const current = {
+      initiative_link: 'https://staging.hub.navapbc.com/initiatives',
+      contributors: 'Current Contributor',
+      registered_as_community_practitioner: 'Yes',
+      registered_on_behalf_of_nava: 'No',
+      applicable_organization_or_team: 'Delivery team',
+      summary_or_description: 'Current narrative',
+      how_to_engage: 'Try the demo',
+      related_topics: 'Prototyping',
+      how_to_ask_questions: 'Ask in our channel',
+    };
+    const html = renderInitiativeDetail(initiative(current), null);
+    for (const value of Object.values(current)) expect(html).toContain(value);
+    expect(html).not.toContain('Ada Lovelace');
+    expect(html).not.toContain('https://example.gov/demo');
+    expect(html).not.toContain('>Summary</h3>');
+    expect(html).not.toContain('>Description</h3>');
   });
 
-  it('includes the Project section', () => {
-    expect(renderInitiativeDetail(initiative(), null)).toContain('aria-labelledby="initiative-project-heading"');
+  it.each([
+    ['Legacy summary', '', 'Legacy summary'],
+    ['', 'Legacy description', 'Legacy description'],
+    ['Legacy summary', 'Legacy description', 'Legacy summary\n\nLegacy description'],
+    [' \n ', '\t', 'None listed'],
+  ])('uses the same narrative label with legacy content (%j, %j)', (summary, description, content) => {
+    const record = initiative({
+      summary_or_description: ' \n ', summary, description,
+    });
+    const original = { ...record };
+    const html = renderInitiativeDetail(record, null);
+    expect(html.match(/>Summary \/ description<\/h3>/g)).toHaveLength(1);
+    expect(html).toContain(content);
+    expect(html).not.toContain('>Summary</h3>');
+    expect(html).not.toContain('>Description</h3>');
+    expect(record).toEqual(original);
   });
 
-  it('places the Contracts section after the Project section', () => {
+  it('does not output fields or related sections outside the registration form', () => {
     const html = renderInitiativeDetail(initiative({
+      status: 'Legacy status', practice: 'Legacy practice',
+      source_location: 'Private source',
       related_contracts: [{ contract_id: 'user-facing-ai', project: 'User-Facing AI' }],
     }), null);
-
-    expect(html.indexOf('aria-labelledby="initiative-contracts-heading"'))
-      .toBeGreaterThan(html.indexOf('aria-labelledby="initiative-project-heading"'));
-  });
-
-  it('emits no Contracts section when the join was not requested', () => {
-    expect(renderInitiativeDetail(initiative(), null)).not.toContain('aria-labelledby="initiative-contracts-heading"');
+    for (const value of ['Legacy status', 'Legacy practice', 'Private source',
+      'initiative-project-heading', 'initiative-contracts-heading', '>Exposure<',
+      '>Submitted by<', '>AI governance<']) expect(html).not.toContain(value);
+    expect(html).toContain('>Project or program</h3>');
+    expect(html).toContain('User-Facing AI');
   });
 
   it('links back to the grid', () => {
@@ -763,9 +817,15 @@ describe('renderInitiativeDetail', () => {
 
   it('escapes markup in every rendered field', () => {
     const html = renderInitiativeDetail(initiative({
-      title: '<script>a</script>', desc: '<script>b</script>', status: '<script>c</script>',
+      title: '<script>a</script>', summary_or_description: '<script>b</script>',
+      contributors: '<script>c</script>', how_to_engage: '<script>d</script>',
+      how_to_ask_questions: '<img src=x onerror=alert(1)>',
+      initiative_link: 'javascript:alert(1)',
     }), null);
     expect(html).not.toContain('<script>');
+    expect(html).toContain('&lt;script&gt;');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('href="javascript:');
   });
 });
 
