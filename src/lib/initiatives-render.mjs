@@ -613,7 +613,6 @@ export function renderInitiativeDetail(initiative, capturedAt) {
   };
   const fields = DETAIL_FIELDS
     .map(([label, key, render]) => questionCard(label, display[key], render)).join('');
-  const narrative = questionCard('Summary / description', display.summary_or_description);
   const engagement = ENGAGEMENT_FIELDS
     .map(([label, key]) => questionCard(label, initiative[key])).join('');
 
@@ -633,7 +632,9 @@ export function renderInitiativeDetail(initiative, capturedAt) {
            blank or not, so every record shows the same shape and the same labels. -->
       <section aria-labelledby="initiative-about-heading">
         <h2 id="initiative-about-heading" class="text-2xl font-bold text-gray-900 m-0">About this initiative</h2>
-        <div class="space-y-3 mt-5">${narrative}${fields}</div>
+        <h3 class="text-base font-semibold text-gray-900 mt-8 mb-2">Summary / description</h3>
+        <p class="text-sm text-gray-600 m-0 whitespace-pre-line break-words">${plain(display.summary_or_description)}</p>
+        <div class="space-y-3 mt-5">${fields}</div>
       </section>
 
       <section aria-labelledby="initiative-engagement-heading">
