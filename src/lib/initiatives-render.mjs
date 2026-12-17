@@ -571,7 +571,6 @@ export function renderRelatedContractsSection(initiative) {
  */
 const DETAIL_FIELDS = [
   ['Initiative link', 'initiative_link', renderLinks],
-  ['Project or program', 'project'],
   ['Contributors', 'contributors', renderNameList],
   ['Registered as a community practitioner', 'registered_as_community_practitioner'],
   ['Registered on behalf of Nava', 'registered_on_behalf_of_nava'],
@@ -583,6 +582,28 @@ const ENGAGEMENT_FIELDS = [
   ['Related topics', 'related_topics'],
   ['How to ask questions', 'how_to_ask_questions'],
 ];
+
+function renderProjectHeader(initiative) {
+  const named = !isBlank(initiative.project);
+  const project = named ? initiative.resolved_project : null;
+  const name = named
+    ? escapeHtml(initiative.project)
+    : '<span class="italic font-normal">unspecified</span>';
+  const sageLink = project && !isBlank(project.project_index_code)
+    ? `<p class="mt-2 mb-0 text-xs font-semibold">${renderProjectNameLink(
+      'For full program details, check out the project index on Sage.',
+      project.project_index_code,
+    )}</p>`
+    : '';
+
+  return `<div class="text-sm sm:text-right min-w-0 sm:max-w-sm break-words">
+      <p class="text-gray-900 m-0">Project / Program: <strong class="text-gray-900">${name}</strong></p>
+      ${project ? `<p class="text-gray-900 mt-1 mb-0">Agency: <strong class="text-gray-900">${plain(project.agency)}</strong></p>
+      <p class="text-gray-600 mt-1 mb-0">Project/Program manager: <strong class="text-gray-900">${plain(project.program_manager)}</strong></p>
+      <p class="text-gray-600 mt-1 mb-0">Contract manager: <strong class="text-gray-900">${plain(project.nava_contract_pp)}</strong></p>
+      ${sageLink}` : ''}
+    </div>`;
+}
 
 export function renderInitiativeDetail(initiative, capturedAt) {
   const display = {
@@ -605,6 +626,7 @@ export function renderInitiativeDetail(initiative, capturedAt) {
         <p class="text-xs font-semibold uppercase tracking-wider text-gray-600 m-0">Initiative Details</p>
         <h1 class="text-xl font-bold text-gray-900 mt-3 mb-0 break-words">${escapeHtml(initiative.title || initiative.initiative_id)}</h1>
       </div>
+      ${renderProjectHeader(initiative)}
     </header>
 
     <div class="space-y-12">

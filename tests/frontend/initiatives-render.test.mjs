@@ -733,14 +733,15 @@ describe('renderInitiativeDetail', () => {
     };
     const html = renderInitiativeDetail(blank, null);
     for (const label of [
-      'Initiative link', 'Project or program', 'Contributors',
+      'Initiative link', 'Project / Program', 'Contributors',
       'Registered as a community practitioner', 'Registered on behalf of Nava',
       'Applicable organization or team', 'How to engage', 'Related topics', 'How to ask questions',
       'Summary / description',
     ]) {
       expect(html).toContain(label);
     }
-    expect(html.match(/None listed/g)).toHaveLength(10);
+    expect(html.match(/None listed/g)).toHaveLength(9);
+    expect(html).toContain('italic font-normal">unspecified</span>');
     expect(html).not.toContain('>Summary</h3>');
     expect(html).not.toContain('>Description</h3>');
     expect(html).toContain('>Summary / description</h3>');
@@ -792,7 +793,7 @@ describe('renderInitiativeDetail', () => {
     expect(record).toEqual(original);
   });
 
-  it('does not output fields or related sections outside the registration form', () => {
+  it('does not output legacy fields or separate project and contract sections', () => {
     const html = renderInitiativeDetail(initiative({
       status: 'Legacy status', practice: 'Legacy practice',
       source_location: 'Private source',
@@ -801,8 +802,73 @@ describe('renderInitiativeDetail', () => {
     for (const value of ['Legacy status', 'Legacy practice', 'Private source',
       'initiative-project-heading', 'initiative-contracts-heading', '>Exposure<',
       '>Submitted by<', '>AI governance<']) expect(html).not.toContain(value);
-    expect(html).toContain('>Project or program</h3>');
+    expect(html).not.toContain('>Project or program</h3>');
+    expect(html).toContain('Project / Program:');
     expect(html).toContain('User-Facing AI');
+  });
+
+  it('moves the project name and resolved metadata into the header with a Sage link', () => {
+    const html = renderInitiativeDetail(initiative(), null);
+    const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)[0];
+    for (const value of ['Project / Program:', 'User-Facing AI', 'Agency:',
+      'Nava Labs', 'Project/Program manager:', 'Nancy Nussear',
+      'Contract manager:', 'Priya Contracts']) {
+      expect(header).toContain(value);
+    }
+    expect(header).toContain('href="https://navasage.atlassian.net/wiki/spaces/UFAI"');
+    expect(header).toContain('For full program details, check out the project index on Sage.');
+    expect(header).toContain('rel="noopener noreferrer"');
+    expect(html.slice(html.indexOf('</header>'))).not.toContain('User-Facing AI');
+  });
+
+  it.each(['', ' \n '])('shows unspecified without project metadata for a blank project (%j)', (project) => {
+    const html = renderInitiativeDetail(initiative({ project, resolved_project: null }), null);
+    const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)[0];
+    expect(header).toContain('italic font-normal">unspecified</span>');
+    expect(header).not.toContain('Agency:');
+    expect(header).not.toContain('manager:');
+    expect(header).not.toContain('project index on Sage');
+  });
+
+  it('preserves an unresolved project name without inventing metadata', () => {
+    const html = renderInitiativeDetail(initiative({
+      project: 'Unregistered program', resolved_project: null,
+    }), null);
+    const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)[0];
+    expect(header).toContain('Unregistered program');
+    expect(header).not.toContain('unspecified');
+    expect(header).not.toContain('Agency:');
+    expect(header).not.toContain('project index on Sage');
+  });
+
+  it('keeps resolved metadata labels when blank but omits a Sage link without a space key', () => {
+    const html = renderInitiativeDetail(initiative({
+      resolved_project: {
+        ...PROJECT, agency: '', program_manager: '', nava_contract_pp: '',
+        project_index_code: ' \n ',
+      },
+    }), null);
+    const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)[0];
+    expect(header.match(/None listed/g)).toHaveLength(3);
+    expect(header).toContain('Agency:');
+    expect(header).toContain('Project/Program manager:');
+    expect(header).toContain('Contract manager:');
+    expect(header).not.toContain('project index on Sage');
+  });
+
+  it('escapes project metadata and encodes the Sage space key', () => {
+    const html = renderInitiativeDetail(initiative({
+      project: '<script>project</script>',
+      resolved_project: {
+        ...PROJECT, agency: '<img src=x>', program_manager: '<script>manager</script>',
+        nava_contract_pp: '<script>contracts</script>', project_index_code: 'A/B "space"',
+      },
+    }), null);
+    expect(html).not.toContain('<script>');
+    expect(html).not.toContain('<img');
+    expect(html).toContain('&lt;script&gt;project');
+    expect(html).toContain('&lt;img src=x&gt;');
+    expect(html).toContain('href="https://navasage.atlassian.net/wiki/spaces/A%2FB%20%22space%22"');
   });
 
   it('links back to the grid', () => {
