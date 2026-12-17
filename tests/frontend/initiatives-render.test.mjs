@@ -794,6 +794,15 @@ describe('renderInitiativeDetail', () => {
     expect(html).not.toContain('This answer stays in the API, not the page.');
   });
 
+  it('renders the summary as an unboxed contract-style subheading and text', () => {
+    const html = renderInitiativeDetail(initiative({
+      summary_or_description: 'First line\nSecond line',
+    }), null);
+    expect(html).toContain('<h3 class="text-base font-semibold text-gray-900 mt-8 mb-2">Summary / description</h3>');
+    expect(html).toContain('<p class="text-sm text-gray-600 m-0 whitespace-pre-line break-words">First line\nSecond line</p>');
+    expect(html).not.toMatch(/<div class="rounded-lg[^"]*">\s*<h3[^>]*>Summary \/ description<\/h3>/);
+  });
+
   it.each([
     ['Legacy summary', '', 'Legacy summary'],
     ['', 'Legacy description', 'Legacy description'],
