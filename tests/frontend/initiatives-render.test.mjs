@@ -716,8 +716,7 @@ describe('renderInitiativeDetail', () => {
   it('groups the initiative identity in a header and labels sections by their headings', () => {
     const html = renderInitiativeDetail(initiative({ related_contracts: [] }), null);
     expect(html).toMatch(/<header[^>]*>[\s\S]*?<h1[^>]*>Benefits navigator prototype<\/h1>[\s\S]*?<\/header>/);
-    for (const id of ['initiative-details-heading', 'initiative-about-heading',
-      'initiative-engagement-heading']) {
+    for (const id of ['initiative-about-heading', 'initiative-engagement-heading']) {
       expect(html).toContain(`aria-labelledby="${id}"`);
       expect(html).toContain(`<h2 id="${id}"`);
     }
@@ -734,13 +733,13 @@ describe('renderInitiativeDetail', () => {
     const html = renderInitiativeDetail(blank, null);
     for (const label of [
       'Initiative link', 'Project / Program', 'Contributors',
-      'Registered as a community practitioner', 'Registered on behalf of Nava',
-      'Applicable organization or team', 'How to engage', 'Related topics', 'How to ask questions',
+      'Registered as community practitioner', 'Registered on behalf of Nava',
+      'Applicable organization or team', 'How to engage', 'Related topics',
       'Summary / description',
     ]) {
       expect(html).toContain(label);
     }
-    expect(html.match(/None listed/g)).toHaveLength(9);
+    expect(html.match(/None listed/g)).toHaveLength(8);
     expect(html).toContain('italic font-normal">unspecified</span>');
     expect(html).not.toContain('>Summary</h3>');
     expect(html).not.toContain('>Description</h3>');
@@ -765,7 +764,6 @@ describe('renderInitiativeDetail', () => {
       summary_or_description: 'Current narrative',
       how_to_engage: 'Try the demo',
       related_topics: 'Prototyping',
-      how_to_ask_questions: 'Ask in our channel',
     };
     const html = renderInitiativeDetail(initiative(current), null);
     for (const value of Object.values(current)) expect(html).toContain(value);
@@ -773,6 +771,27 @@ describe('renderInitiativeDetail', () => {
     expect(html).not.toContain('https://example.gov/demo');
     expect(html).not.toContain('>Summary</h3>');
     expect(html).not.toContain('>Description</h3>');
+  });
+
+  it('renders the requested cards in order under their two sections', () => {
+    const html = renderInitiativeDetail(initiative({
+      how_to_ask_questions: 'This answer stays in the API, not the page.',
+    }), null);
+    const sections = [...html.matchAll(/<section aria-labelledby="([^"]+)">([\s\S]*?)<\/section>/g)];
+    expect(sections.map((section) => section[1])).toEqual([
+      'initiative-about-heading', 'initiative-engagement-heading',
+    ]);
+    const labels = (section) => [...section[2].matchAll(/<h3[^>]*>(.*?)<\/h3>/g)]
+      .map((match) => match[1]);
+    expect(labels(sections[0])).toEqual([
+      'Summary / description', 'Contributors', 'Initiative link',
+      'Applicable organization or team', 'Registered on behalf of Nava',
+      'Registered as community practitioner',
+    ]);
+    expect(labels(sections[1])).toEqual(['How to engage', 'Related topics']);
+    expect(html).not.toContain('>Initiative details</h2>');
+    expect(html).not.toContain('How to ask questions');
+    expect(html).not.toContain('This answer stays in the API, not the page.');
   });
 
   it.each([

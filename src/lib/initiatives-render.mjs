@@ -570,17 +570,16 @@ export function renderRelatedContractsSection(initiative) {
  * unlabelled the moment someone edits the sheet.
  */
 const DETAIL_FIELDS = [
-  ['Initiative link', 'initiative_link', renderLinks],
   ['Contributors', 'contributors', renderNameList],
-  ['Registered as a community practitioner', 'registered_as_community_practitioner'],
-  ['Registered on behalf of Nava', 'registered_on_behalf_of_nava'],
+  ['Initiative link', 'initiative_link', renderLinks],
   ['Applicable organization or team', 'applicable_organization_or_team'],
+  ['Registered on behalf of Nava', 'registered_on_behalf_of_nava'],
+  ['Registered as community practitioner', 'registered_as_community_practitioner'],
 ];
 
 const ENGAGEMENT_FIELDS = [
   ['How to engage', 'how_to_engage'],
   ['Related topics', 'related_topics'],
-  ['How to ask questions', 'how_to_ask_questions'],
 ];
 
 function renderProjectHeader(initiative) {
@@ -630,16 +629,11 @@ export function renderInitiativeDetail(initiative, capturedAt) {
     </header>
 
     <div class="space-y-12">
-      <!-- All three sections render unconditionally, and every field in them renders
+      <!-- Both sections render unconditionally, and every field in them renders
            blank or not, so every record shows the same shape and the same labels. -->
       <section aria-labelledby="initiative-about-heading">
         <h2 id="initiative-about-heading" class="text-2xl font-bold text-gray-900 m-0">About this initiative</h2>
-        <div class="space-y-3 mt-5">${narrative}</div>
-      </section>
-
-      <section aria-labelledby="initiative-details-heading">
-        <h2 id="initiative-details-heading" class="text-2xl font-bold text-gray-900 m-0">Initiative details</h2>
-        <div class="space-y-3 mt-5">${fields}</div>
+        <div class="space-y-3 mt-5">${narrative}${fields}</div>
       </section>
 
       <section aria-labelledby="initiative-engagement-heading">
