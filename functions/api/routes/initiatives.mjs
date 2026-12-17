@@ -77,6 +77,16 @@ const INITIATIVE_FIELDS = [
   // value that failed when it does not.
   'project',
 
+  'initiative_link',
+  'contributors',
+  'registered_as_community_practitioner',
+  'registered_on_behalf_of_nava',
+  'applicable_organization_or_team',
+  'summary_or_description',
+  'how_to_engage',
+  'related_topics',
+  'how_to_ask_questions',
+
   'first_seen_at',
   'last_synced_at',
 ];
