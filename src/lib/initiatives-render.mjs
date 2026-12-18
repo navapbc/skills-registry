@@ -376,9 +376,6 @@ export function renderInitiativeCard(initiative) {
     href="/initiatives/${encodeURIComponent(initiative.initiative_id)}"
     class="initiative-card flex flex-col h-full bg-white border border-gray-200 rounded-lg p-4 no-underline hover:border-plum-300 transition-colors"
   >
-    <div class="flex items-start justify-end gap-2 mb-2">
-      ${renderExposureBadge(initiative.exposure)}
-    </div>
     <h3 class="text-sm font-semibold text-gray-900 m-0 leading-snug line-clamp-3">
       ${escapeHtml(initiative.title || initiative.initiative_id)}
     </h3>
