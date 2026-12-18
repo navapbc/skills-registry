@@ -321,6 +321,16 @@ describe('renderLinks', () => {
 });
 
 describe('renderInitiativeCard', () => {
+  it.each(['Internal', 'Client', 'Infrastructure', ''])(
+    'does not show an exposure badge for %j',
+    (exposure) => {
+      const html = renderInitiativeCard(initiative({ exposure }));
+      expect(html).not.toContain('Exposure not recorded');
+      if (exposure) expect(html).not.toContain(`>${exposure}</span>`);
+      expect(html).toContain('Benefits navigator prototype');
+    },
+  );
+
   it('links to the encoded detail route', () => {
     const html = renderInitiativeCard(initiative());
     expect(html).toContain('href="/initiatives/init-2"');
