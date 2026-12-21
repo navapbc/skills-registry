@@ -1,22 +1,24 @@
 ---
 name: skills-marketplace-troubleshoot
-description: >
-  Diagnoses stuck or missing submissions in the Nava AI Skills Marketplace
-  pipeline. Walks the pipeline layer by layer, isolates the break with ruled-
-  out alternatives, and produces a standardized incident report (Root cause →
-  Ruled out → Also investigated → Next steps).
-version: "1.0"
+description: "Diagnoses stuck or missing submissions in the Nava AI Skills Marketplace pipeline. Walks the pipeline layer by layer, isolates the break with ruled- out alternatives, and produces a standardized incident report (Root cause → Ruled out → Also investigated → Next steps).\n"
+version: "2.1"
 author: nava-workflows@navapbc.com
 author_name: Operations and Automation
 team: Operations and Automation
 sensitive_data: false
-problem: Pipeline incidents are investigated inconsistently and should live as a centralized diagnostic process. This skill codifies the investigation protocol into a repeatable 5-step process, catalogs 18 known failure modes with signatures and remediations, and enforces a standard report format so any incident can be handed off, escalated, or compared without the next investigator starting from zero.
+problem: Pipeline incidents are investigated inconsistently and should live as a centralized diagnostic process. This skill codifies the investigation protocol into a repeatable 5-step process, catalogs 19 known failure modes with signatures and remediations, and enforces a standard report format so any incident can be handed off, escalated, or compared without the next investigator starting from zero.
 estimated_impact: Cuts incident investigation from ~45–60 min to ~15–20 min
 usage_frequency: A few times per month
 expected_audience: 2-5 people
-impact_type: [Reduced error rate or rework, Faster turnaround / cycle time]
-compatibility: [claude-chat, claude-cowork]
-tags: [troubleshooting, operations]
+impact_type:
+- Reduced error rate or rework
+- Faster turnaround / cycle time
+compatibility:
+- claude-chat
+- claude-cowork
+tags:
+- troubleshooting
+- operations
 data_sources: No client or PHI data; all references are internal; Google Sheets or Apps Script
 ---
 
@@ -34,7 +36,7 @@ Record before touching anything:
 
 If any is missing, ask once in one message. Do not start checking layers blind.
 
-Use the symptom table in `references/pipeline-layers.md` to route to first-suspect layers. The match is a hint, not a shortcut.
+Use the symptom table in `references/pipeline-layers.md` to route to first-suspect layers. The match is a hint, not a shortcut. If the sheet row's `Upload Type` value is not `md` or `zip`, read the Upload Type table in the same file first: it names the Apps Script guard that fired.
 
 ## Step 2 -- Walk layers in order
 
@@ -70,3 +72,4 @@ See `references/reprocessing-playbook.md`. Order matters. Wrong order creates du
 - Never propose a fix without evidence from Step 2. "I think it was X" is not a root cause.
 - 7-day Apps Script log retention is a hard limit. For older incidents, record "no evidence (log retention)" and move on.
 - Never reproduce the pipeline's error sentinel token in prose anywhere in this skill's files -- it will trigger self-rejection. Reference it indirectly ("the sentinel token defined in Apps Script `checkSkillSize`") instead.
+- This skill ships as multiple files, but the submission pipeline keeps only `SKILL.md` (see F-17 in `references/known-failure-modes.md`). IT must bundle the `references/` folder by hand when publishing to Claude Enterprise, or every reference above is missing at runtime.
